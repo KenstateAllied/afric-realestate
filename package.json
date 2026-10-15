@@ -46,6 +46,6 @@
     "@types/react-slick": "^0.23.12",
     "eslint": "^8",
     "eslint-config-next": "14.0.4",
-    "typescript": "^5"
+    "typescript": "~5.9"
   }
 }

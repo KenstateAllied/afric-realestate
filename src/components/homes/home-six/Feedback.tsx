@@ -52,7 +52,7 @@ const setting = {
 import qouteIcon from "@/assets/images/icon/icon_38.svg"
 import ShapeIcon from "@/assets/images/shape/shape_62.svg"
 
-const Feedback = () => {
+const Feedback = ({ style }: { style?: boolean }) => {
    return (
       <div className="feedback-section-seven mt-170 xl-mt-120 md-mt-80">
          <div className="container container-large">

@@ -47,7 +47,7 @@ const feedback_data: DataType[] = [
    },
 ]
 
-const Feedback = () => {
+const Feedback = ({ style }: { style?: boolean }) => {
 
    const settings = {
       dots: true,

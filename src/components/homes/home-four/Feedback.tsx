@@ -4,7 +4,7 @@ import FeedbackOne from "@/components/common/FeedbackOne";
 import titleShape from "@/assets/images/icon/icon_38.svg";
 import feedbackRatting from "@/assets/images/assets/rating_02.png";
 
-const Feedback = () => {
+const Feedback = ({ style }: { style?: boolean }) => {
    return (
       <div className="feedback-section-five mt-200 xl-mt-150 lg-mt-120">
          <div className="container container-large">

@@ -5,7 +5,7 @@ import feedbackAvatar from "@/assets/images/media/img_01.jpg";
 import feedbackShape_1 from "@/assets/images/shape/shape_14.svg";
 import feedbackShape_2 from "@/assets/images/shape/shape_15.svg";
 
-const Feedback = () => {
+const Feedback = ({ style }: { style?: boolean }) => {
    return (
       <div className="feedback-section-two md-pb-40 position-relative z-1">
          <div className="container">

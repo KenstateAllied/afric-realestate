@@ -1,4 +1,7 @@
+g
 require("dotenv").config();
+
+
 
 const password = process.env.DB_PASSWORD;
 const databaseUrl = process.env.DATABASE_URL;

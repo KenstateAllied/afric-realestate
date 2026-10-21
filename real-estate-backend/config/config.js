@@ -1,4 +1,4 @@
-g
+
 require("dotenv").config();
 
 

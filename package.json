@@ -4,7 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build && tsc",
+    "build": "next build ",
+    "build": "tsc",
     "start": "next start",
     "lint": "next lint"
   },

@@ -3,13 +3,18 @@
 import StoreProvider from "@/state/redux";
 import { Authenticator } from "@aws-amplify/ui-react";
 import Auth from "./(auth)/authProvider";
+import { isCognitoConfigured } from "@/lib/amplify";
 
 const Providers = ({ children }: { children: React.ReactNode }) => {
   return (
     <StoreProvider>
-      <Authenticator.Provider>
+      {isCognitoConfigured ? (
+        <Authenticator.Provider>
+          <Auth>{children}</Auth>
+        </Authenticator.Provider>
+      ) : (
         <Auth>{children}</Auth>
-      </Authenticator.Provider>
+      )}
     </StoreProvider>
   );
 };

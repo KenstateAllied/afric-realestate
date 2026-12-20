@@ -6,7 +6,7 @@ import { useAppSelector } from "@/state/redux";
 import { useGetPropertiesQuery } from "@/state/api";
 import { Property } from "@/types/prismaTypes";
 
-mapboxgl.accessToken = process.env.NEXT_PUBLIC_MAPBOX_ACCESS_TOKEN as string;
+const mapboxAccessToken = process.env.NEXT_PUBLIC_MAPBOX_ACCESS_TOKEN;
 
 const Map = () => {
   const mapContainerRef = useRef(null);
@@ -18,8 +18,9 @@ const Map = () => {
   } = useGetPropertiesQuery(filters);
 
   useEffect(() => {
-    if (isLoading || isError || !properties) return;
+    if (!mapboxAccessToken || isLoading || isError || !properties) return;
 
+    mapboxgl.accessToken = mapboxAccessToken;
     const map = new mapboxgl.Map({
       container: mapContainerRef.current!,
       style: "mapbox://styles/majesticglue/cm6u301pq008b01sl7yk1cnvb",
@@ -42,6 +43,14 @@ const Map = () => {
     return () => map.remove();
   }, [isLoading, isError, properties, filters.coordinates]);
 
+  if (!mapboxAccessToken) {
+    return (
+      <div role="status">
+        Map unavailable. Set NEXT_PUBLIC_MAPBOX_ACCESS_TOKEN in the client
+        environment and restart the app.
+      </div>
+    );
+  }
   if (isLoading) return <>Loading...</>;
   if (isError || !properties) return <div>Failed to fetch properties</div>;
 

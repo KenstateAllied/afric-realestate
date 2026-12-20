@@ -4,29 +4,23 @@ import Navbar from "@/components/Navbar";
 import { NAVBAR_HEIGHT } from "@/lib/constants";
 import { useGetAuthUserQuery } from "@/state/api";
 import { usePathname, useRouter } from "next/navigation";
-import React, { useEffect, useState } from "react";
+import React, { useEffect } from "react";
 
 const Layout = ({ children }: { children: React.ReactNode }) => {
   const { data: authUser, isLoading: authLoading } = useGetAuthUserQuery();
   const router = useRouter();
   const pathname = usePathname();
-  const [isLoading, setIsLoading] = useState(true);
+  const shouldRedirectManager =
+    authUser?.userRole?.toLowerCase() === "manager" &&
+    (pathname.startsWith("/search") || pathname === "/");
 
   useEffect(() => {
-    if (authUser) {
-      const userRole = authUser.userRole?.toLowerCase();
-      if (
-        (userRole === "manager" && pathname.startsWith("/search")) ||
-        (userRole === "manager" && pathname === "/")
-      ) {
-        router.push("/managers/properties", { scroll: false });
-      } else {
-        setIsLoading(false);
-      }
+    if (shouldRedirectManager) {
+      router.push("/managers/properties", { scroll: false });
     }
-  }, [authUser, router, pathname]);
+  }, [shouldRedirectManager, router]);
 
-  if (authLoading || isLoading) return <>Loading...</>;
+  if (authLoading || shouldRedirectManager) return <>Loading...</>;
 
   return (
     <div className="h-full w-full">

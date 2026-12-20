@@ -1,6 +1,9 @@
 import { PrismaClient, Prisma } from "@prisma/client";
+import dotenv from "dotenv";
 import fs from "fs";
 import path from "path";
+
+dotenv.config();
 
 const prisma = new PrismaClient();
 
@@ -28,6 +31,7 @@ async function insertLocationData(locations: any[]) {
       console.log(`Inserted location for ${city}`);
     } catch (error) {
       console.error(`Error inserting location for ${city}:`, error);
+      process.exitCode = 1;
     }
   }
 }
@@ -64,6 +68,7 @@ async function deleteAllData(orderedFileNames: string[]) {
     const model = (prisma as any)[modelNameCamel];
     if (!model) {
       console.error(`Model ${modelName} not found in Prisma client`);
+      process.exitCode = 1;
       continue;
     }
     try {
@@ -71,6 +76,7 @@ async function deleteAllData(orderedFileNames: string[]) {
       console.log(`Cleared data from ${modelName}`);
     } catch (error) {
       console.error(`Error clearing data from ${modelName}:`, error);
+      process.exitCode = 1;
     }
   }
 }
@@ -113,6 +119,7 @@ async function main() {
         console.log(`Seeded ${modelName} with data from ${fileName}`);
       } catch (error) {
         console.error(`Error seeding data for ${modelName}:`, error);
+        process.exitCode = 1;
       }
     }
 
@@ -124,5 +131,8 @@ async function main() {
 }
 
 main()
-  .catch((e) => console.error(e))
+  .catch((e) => {
+    console.error(e);
+    process.exitCode = 1;
+  })
   .finally(async () => await prisma.$disconnect());

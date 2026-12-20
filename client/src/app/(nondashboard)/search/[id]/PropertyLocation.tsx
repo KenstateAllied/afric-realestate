@@ -4,7 +4,7 @@ import mapboxgl from "mapbox-gl";
 import "mapbox-gl/dist/mapbox-gl.css";
 import React, { useEffect, useRef } from "react";
 
-mapboxgl.accessToken = process.env.NEXT_PUBLIC_MAPBOX_ACCESS_TOKEN as string;
+const mapboxAccessToken = process.env.NEXT_PUBLIC_MAPBOX_ACCESS_TOKEN;
 
 const PropertyLocation = ({ propertyId }: PropertyDetailsProps) => {
   const {
@@ -15,8 +15,9 @@ const PropertyLocation = ({ propertyId }: PropertyDetailsProps) => {
   const mapContainerRef = useRef(null);
 
   useEffect(() => {
-    if (isLoading || isError || !property) return;
+    if (!mapboxAccessToken || isLoading || isError || !property) return;
 
+    mapboxgl.accessToken = mapboxAccessToken;
     const map = new mapboxgl.Map({
       container: mapContainerRef.current!,
       style: "mapbox://styles/majesticglue/cm6u301pq008b01sl7yk1cnvb",
@@ -71,10 +72,17 @@ const PropertyLocation = ({ propertyId }: PropertyDetailsProps) => {
           Get Directions
         </a>
       </div>
-      <div
-        className="relative mt-4 h-[300px] rounded-lg overflow-hidden"
-        ref={mapContainerRef}
-      />
+      {mapboxAccessToken ? (
+        <div
+          className="relative mt-4 h-[300px] rounded-lg overflow-hidden"
+          ref={mapContainerRef}
+        />
+      ) : (
+        <div className="relative mt-4 h-[300px] rounded-lg overflow-hidden flex items-center justify-center">
+          Map unavailable. Set NEXT_PUBLIC_MAPBOX_ACCESS_TOKEN in the client
+          environment and restart the app.
+        </div>
+      )}
     </div>
   );
 };

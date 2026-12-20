@@ -18,6 +18,7 @@ import {
 } from "./ui/dropdown-menu";
 import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
 import { SidebarTrigger } from "./ui/sidebar";
+import { isCognitoConfigured } from "@/lib/amplify";
 
 const Navbar = () => {
   const { data: authUser } = useGetAuthUserQuery();
@@ -157,7 +158,7 @@ const Navbar = () => {
                 </DropdownMenuContent>
               </DropdownMenu>
             </>
-          ) : (
+          ) : isCognitoConfigured ? (
             <>
               <Link href="/signin">
                 <Button
@@ -176,7 +177,7 @@ const Navbar = () => {
                 </Button>
               </Link>
             </>
-          )}
+          ) : null}
         </div>
       </div>
     </div>

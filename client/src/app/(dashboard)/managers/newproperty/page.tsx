@@ -10,8 +10,11 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import React from "react";
 import { useForm } from "react-hook-form";
 import { Button } from "@/components/ui/button";
+import { useRouter } from "next/navigation";
+import { toast } from "sonner";
 
 const NewProperty = () => {
+  const router = useRouter();
   const [createProperty] = useCreatePropertyMutation();
   const { data: authUser } = useGetAuthUserQuery();
 
@@ -60,7 +63,22 @@ const NewProperty = () => {
 
     formData.append("managerCognitoId", authUser.authInfo.userId);
 
-    await createProperty(formData);
+    const result = await createProperty(formData);
+    if (result.data) {
+      toast.success("Property created successfully!");
+      router.push("/managers/properties");
+      return;
+    }
+
+    const errorData =
+      "data" in result.error &&
+      typeof result.error.data === "object" &&
+      result.error.data !== null &&
+      "message" in result.error.data &&
+      typeof result.error.data.message === "string"
+        ? result.error.data.message
+        : null;
+    toast.error(errorData || "Failed to create property.");
   };
 
   return (
@@ -195,10 +213,14 @@ const NewProperty = () => {
               <h2 className="text-lg font-semibold mb-4">Photos</h2>
               <CustomFormField
                 name="photoUrls"
-                label="Property Photos"
+                label="Property Photos (optional)"
                 type="file"
                 accept="image/*"
               />
+              <p className="mt-2 text-sm text-gray-500">
+                Photos are optional. If S3 is not configured, the property is
+                created without photos.
+              </p>
             </div>
 
             <hr className="my-6 border-gray-200" />

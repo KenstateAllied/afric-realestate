@@ -195,7 +195,7 @@ export const createProperty = async (
   res: Response
 ): Promise<void> => {
   try {
-    const files = req.files as Express.Multer.File[];
+    const files = Array.isArray(req.files) ? req.files : [];
     const {
       address,
       city,
@@ -211,46 +211,85 @@ export const createProperty = async (
       return;
     }
 
-    const photoUrls = await Promise.all(
-      files.map(async (file) => {
-        const uploadParams = {
-          Bucket: process.env.S3_BUCKET_NAME!,
-          Key: `properties/${Date.now()}-${file.originalname}`,
-          Body: file.buffer,
-          ContentType: file.mimetype,
-        };
+    const bucket = process.env.S3_BUCKET_NAME;
+    const region = process.env.AWS_REGION;
+    let photoUrls: (string | undefined)[] = [];
 
-        const uploadResult = await new Upload({
-          client: s3Client,
-          params: uploadParams,
-        }).done();
+    if (files.length > 0 && (!bucket || !region)) {
+      console.warn(
+        "Photo uploads are not configured; creating the property without photos."
+      );
+    } else if (files.length > 0) {
+      photoUrls = await Promise.all(
+        files.map(async (file) => {
+          try {
+            const uploadParams = {
+              Bucket: bucket!,
+              Key: `properties/${Date.now()}-${file.originalname}`,
+              Body: file.buffer,
+              ContentType: file.mimetype,
+            };
 
-        return uploadResult.Location;
-      })
+            const uploadResult = await new Upload({
+              client: s3Client,
+              params: uploadParams,
+            }).done();
+
+            return uploadResult.Location;
+          } catch (uploadError) {
+            console.warn(
+              `Failed to upload ${file.originalname}; continuing without it.`,
+              uploadError instanceof Error
+                ? uploadError.message
+                : uploadError
+            );
+            return undefined;
+          }
+        })
+      );
+    }
+
+    const uploadedPhotoUrls = photoUrls.filter(
+      (photoUrl): photoUrl is string => typeof photoUrl === "string"
     );
 
-    const geocodingUrl = `https://nominatim.openstreetmap.org/search?${new URLSearchParams(
-      {
-        street: address,
-        city,
-        country,
-        postalcode: postalCode,
-        format: "json",
-        limit: "1",
+    let longitude = 0;
+    let latitude = 0;
+
+    try {
+      const geocodingUrl = `https://nominatim.openstreetmap.org/search?${new URLSearchParams(
+        {
+          street: address,
+          city,
+          country,
+          postalcode: postalCode,
+          format: "json",
+          limit: "1",
+        }
+      ).toString()}`;
+      const geocodingResponse = await axios.get(geocodingUrl, {
+        timeout: 5000,
+        headers: {
+          "User-Agent":
+            "RealEstateApp (justsomedummyemail@gmail.com)",
+        },
+      });
+
+      if (
+        geocodingResponse.data[0]?.lon &&
+        geocodingResponse.data[0]?.lat
+      ) {
+        longitude = parseFloat(geocodingResponse.data[0].lon);
+        latitude = parseFloat(geocodingResponse.data[0].lat);
       }
-    ).toString()}`;
-    const geocodingResponse = await axios.get(geocodingUrl, {
-      headers: {
-        "User-Agent": "RealEstateApp (justsomedummyemail@gmail.com",
-      },
-    });
-    const [longitude, latitude] =
-      geocodingResponse.data[0]?.lon && geocodingResponse.data[0]?.lat
-        ? [
-            parseFloat(geocodingResponse.data[0]?.lon),
-            parseFloat(geocodingResponse.data[0]?.lat),
-          ]
-        : [0, 0];
+    } catch (geocodingError) {
+      console.warn(
+        "Geocoding failed; creating the property without coordinates.",
+        geocodingError instanceof Error
+          ? geocodingError.message
+          : geocodingError
+      );
+    }
 
     // create location
     const [location] = await prisma.$queryRaw<Location[]>`
@@ -263,7 +302,7 @@ export const createProperty = async (
     const newProperty = await prisma.property.create({
       data: {
         ...propertyData,
-        photoUrls,
+        photoUrls: uploadedPhotoUrls,
         locationId: location.id,
         managerCognitoId,
         amenities:

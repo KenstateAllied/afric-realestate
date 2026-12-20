@@ -14,9 +14,9 @@ import CardCompact from "@/components/CardCompact";
 const Listings = () => {
   const { data: authUser } = useGetAuthUserQuery();
   const { data: tenant } = useGetTenantQuery(
-    authUser?.cognitoInfo?.userId || "",
+    authUser?.authInfo.userId || "",
     {
-      skip: !authUser?.cognitoInfo?.userId,
+      skip: !authUser?.authInfo.userId,
     }
   );
   const [addFavorite] = useAddFavoritePropertyMutation();
@@ -39,12 +39,12 @@ const Listings = () => {
 
     if (isFavorite) {
       await removeFavorite({
-        cognitoId: authUser.cognitoInfo.userId,
+        cognitoId: authUser.authInfo.userId,
         propertyId,
       });
     } else {
       await addFavorite({
-        cognitoId: authUser.cognitoInfo.userId,
+        cognitoId: authUser.authInfo.userId,
         propertyId,
       });
     }

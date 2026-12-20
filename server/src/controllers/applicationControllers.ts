@@ -10,19 +10,23 @@ export const listApplications = async (
   try {
     const { userId, userType } = req.query;
 
-    let whereClause = {};
-
-    if (userId && userType) {
-      if (userType === "tenant") {
-        whereClause = { tenantCognitoId: String(userId) };
-      } else if (userType === "manager") {
-        whereClause = {
-          property: {
-            managerCognitoId: String(userId),
-          },
-        };
-      }
+    if (!req.user) {
+      res.status(401).json({ message: "Unauthorized" });
+      return;
     }
+
+    if (
+      (userId && String(userId) !== req.user.id) ||
+      (userType && String(userType) !== req.user.role)
+    ) {
+      res.status(403).json({ message: "Access denied" });
+      return;
+    }
+
+    const whereClause =
+      req.user.role === "tenant"
+        ? { tenantCognitoId: req.user.id }
+        : { property: { managerCognitoId: req.user.id } };
 
     const applications = await prisma.application.findMany({
       where: whereClause,
@@ -98,6 +102,11 @@ export const createApplication = async (
       phoneNumber,
       message,
     } = req.body;
+
+    if (!req.user || tenantCognitoId !== req.user.id) {
+      res.status(403).json({ message: "Access denied" });
+      return;
+    }
 
     const property = await prisma.property.findUnique({
       where: { id: propertyId },
@@ -184,6 +193,11 @@ export const updateApplicationStatus = async (
 
     if (!application) {
       res.status(404).json({ message: "Application not found." });
+      return;
+    }
+
+    if (!req.user || application.property.managerCognitoId !== req.user.id) {
+      res.status(403).json({ message: "Access denied" });
       return;
     }
 

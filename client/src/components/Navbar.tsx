@@ -7,7 +7,9 @@ import React from "react";
 import { Button } from "./ui/button";
 import { useGetAuthUserQuery } from "@/state/api";
 import { usePathname, useRouter } from "next/navigation";
-import { signOut } from "aws-amplify/auth";
+import { clearAuthToken } from "@/lib/auth";
+import { api } from "@/state/api";
+import { useAppDispatch } from "@/state/redux";
 import { Bell, MessageCircle, Plus, Search } from "lucide-react";
 import {
   DropdownMenu,
@@ -18,19 +20,20 @@ import {
 } from "./ui/dropdown-menu";
 import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
 import { SidebarTrigger } from "./ui/sidebar";
-import { isCognitoConfigured } from "@/lib/amplify";
 
 const Navbar = () => {
   const { data: authUser } = useGetAuthUserQuery();
+  const dispatch = useAppDispatch();
   const router = useRouter();
   const pathname = usePathname();
 
   const isDashboardPage =
     pathname.includes("/managers") || pathname.includes("/tenants");
 
-  const handleSignOut = async () => {
-    await signOut();
-    window.location.href = "/";
+  const handleSignOut = () => {
+    clearAuthToken();
+    dispatch(api.util.resetApiState());
+    router.replace("/search");
   };
 
   return (
@@ -158,7 +161,7 @@ const Navbar = () => {
                 </DropdownMenuContent>
               </DropdownMenu>
             </>
-          ) : isCognitoConfigured ? (
+          ) : (
             <>
               <Link href="/signin">
                 <Button
@@ -177,7 +180,7 @@ const Navbar = () => {
                 </Button>
               </Link>
             </>
-          ) : null}
+          )}
         </div>
       </div>
     </div>

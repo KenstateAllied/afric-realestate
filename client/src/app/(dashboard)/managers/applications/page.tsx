@@ -23,11 +23,11 @@ const Applications = () => {
     isError,
   } = useGetApplicationsQuery(
     {
-      userId: authUser?.cognitoInfo?.userId,
+      userId: authUser?.authInfo.userId,
       userType: "manager",
     },
     {
-      skip: !authUser?.cognitoInfo?.userId,
+      skip: !authUser?.authInfo.userId,
     }
   );
   const [updateApplicationStatus] = useUpdateApplicationStatusMutation();

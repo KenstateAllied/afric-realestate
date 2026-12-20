@@ -14,7 +14,7 @@ const Applications = () => {
     isLoading,
     isError,
   } = useGetApplicationsQuery({
-    userId: authUser?.cognitoInfo?.userId,
+    userId: authUser?.authInfo.userId,
     userType: "tenant",
   });
 

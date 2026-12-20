@@ -1,25 +1,45 @@
 import { Request, Response, NextFunction } from "express";
 import jwt from "jsonwebtoken";
-
-const SECRET_KEY = process.env.JWT_SECRET || "your_secret_key";
+import { getJwtSecret } from "../config/auth";
 
 export interface AuthRequest extends Request {
-  user?: { id: number };
+  user?: { id: number; role: "tenant" | "manager" };
 }
 
 export const authenticateUser = (req: AuthRequest, res: Response, next: NextFunction): void => {
-  const token = req.header("Authorization")?.split(" ")[1];
+  const [scheme, token] = req.header("Authorization")?.split(/\s+/, 2) ?? [];
 
-  if (!token) {
+  if (scheme !== "Bearer" || !token) {
     res.status(401).json({ error: "Access denied. No token provided." });
     return;
   }
 
+  let secret: string;
   try {
-    const decoded = jwt.verify(token, SECRET_KEY) as { id: number };
-    req.user = decoded;
+    secret = getJwtSecret();
+  } catch (error) {
+    console.error("JWT authentication is not configured:", error);
+    res.status(500).json({ error: "Authentication service is not configured." });
+    return;
+  }
+
+  try {
+    const decoded = jwt.verify(token, secret);
+    if (typeof decoded === "string" || !Number.isInteger(decoded.id)) {
+      res.status(401).json({ error: "Invalid token" });
+      return;
+    }
+
+    const role = decoded["custom:role"];
+    if (role !== "tenant" && role !== "manager") {
+      res.status(403).json({ error: "Invalid user role" });
+      return;
+    }
+
+    req.user = { id: decoded.id as number, role };
     next();
   } catch (error) {
-    res.status(400).json({ error: "Invalid token" });
+    console.error("Authentication token verification failed:", error);
+    res.status(401).json({ error: "Invalid token" });
   }
 };

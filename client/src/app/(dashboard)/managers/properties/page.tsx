@@ -12,8 +12,8 @@ const Properties = () => {
     data: managerProperties,
     isLoading,
     error,
-  } = useGetManagerPropertiesQuery(authUser?.cognitoInfo?.userId || "", {
-    skip: !authUser?.cognitoInfo?.userId,
+  } = useGetManagerPropertiesQuery(authUser?.authInfo.userId || "", {
+    skip: !authUser?.authInfo.userId,
   });
 
   if (isLoading) return <Loading />;

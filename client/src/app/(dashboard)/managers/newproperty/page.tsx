@@ -40,7 +40,7 @@ const NewProperty = () => {
   });
 
   const onSubmit = async (data: PropertyFormData) => {
-    if (!authUser?.cognitoInfo?.userId) {
+    if (!authUser?.authInfo.userId) {
       throw new Error("No manager ID found");
     }
 
@@ -58,7 +58,7 @@ const NewProperty = () => {
       }
     });
 
-    formData.append("managerCognitoId", authUser.cognitoInfo.userId);
+    formData.append("managerCognitoId", authUser.authInfo.userId);
 
     await createProperty(formData);
   };

@@ -15,6 +15,12 @@ interface FormData {
    password: string;
 }
 
+interface LoginResponse {
+   token?: string;
+   message?: string;
+   error?: string;
+}
+
 const LoginForm = () => {
    const router = useRouter(); 
    const schema = yup
@@ -34,17 +40,31 @@ const LoginForm = () => {
             body: JSON.stringify(data),
          });
 
-         const result = await response.json();
+         const result = await response.json() as LoginResponse;
 
-         if (response.ok) {
-            toast.success("Login successfully", { position: "top-center" });
-            reset();
-            router.push("/dashboard/dashboard-index"); 
-         } else {
-            toast.error(result.message || "Invalid email or password");
+         if (!response.ok) {
+            throw new Error(result.error || result.message || "Unable to sign in.");
          }
+
+         if (typeof result.token !== "string") {
+            throw new Error("The authentication service did not return a session token.");
+         }
+
+         window.localStorage.setItem("realestate-auth-token", result.token);
+         document
+            .getElementById("loginModal")
+            ?.querySelector<HTMLButtonElement>("[data-bs-dismiss='modal']")
+            ?.click();
+         toast.success("Login successfully", { position: "top-center" });
+         reset();
+         router.replace("/dashboard/dashboard-index");
       } catch (error) {
-         toast.error("An error occurred. Please try again.");
+         toast.error(
+            error instanceof Error
+               ? error.message
+               : "Unable to sign in. Please try again.",
+            { position: "top-center" }
+         );
       }
    };
 

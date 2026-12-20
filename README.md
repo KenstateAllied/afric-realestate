@@ -137,50 +137,70 @@ cd Hozn-RealEstate-Fullstack
 ### 2️⃣ Install dependencies:
 ```sh
 # Install frontend dependencies
-cd Hozn-RealEstate
+cd client
 npm install
 
-# Install backend dependencies
+# Install JWT authentication backend dependencies
 cd ../real-estate-backend
+npm install
+
+# Install Prisma API dependencies
+cd ../server
 npm install
 ```
 
 ### 3️⃣ Setup environment variables:
-**Frontend (`.env.local`):**
+**Frontend (`client/.env.local`):**
 ```
-NEXT_PUBLIC_API_URL=http://localhost:5000/api
+NEXT_PUBLIC_API_BASE_URL=http://localhost:3002
+NEXT_PUBLIC_AUTH_API_BASE_URL=http://localhost:5000/api/auth
 ```
 
-**Backend (`.env`):**
+**Prisma API (`server/.env`):**
+```
+DATABASE_URL=postgres://postgres:your_postgres_password@127.0.0.1:5432/DATABASE
+JWT_SECRET=use_the_same_random_secret_as_the_auth_backend
+```
+**JWT authentication backend (`real-estate-backend/.env`):**
+Copy `real-estate-backend/.env.example`, then configure:
 ```
 PORT=5000
-DATABASE_URL=postgres://postgres:your_postgres_password@127.0.0.1:5432/real_estate_db
-JWT_SECRET=your_jwt_secret
+DATABASE_URL=postgres://postgres:your_postgres_password@127.0.0.1:5432/estate
+JWT_SECRET=use_the_same_random_secret_as_the_prisma_api
+MANAGER_SIGNUP_CODE=your_private_manager_invite_code
 ```
-Copy `real-estate-backend/.env.example` to `real-estate-backend/.env` and set
-the PostgreSQL password in `DATABASE_URL` to your local `postgres` password.
-Do not commit `.env`.
+Keep the Prisma properties database and the Sequelize auth database separate.
+The Prisma database must have PostGIS installed and its Prisma migration applied.
+Use the same randomly generated `JWT_SECRET` (at least 32 characters) in both
+backend `.env` files. Set a private manager invite code to allow manager
+registrations. Run `npm run db:migrate` from `real-estate-backend` to add the
+role column before starting authentication. Do not commit `.env` files.
 
 ### 4️⃣ Run the project:
+Run each service in a separate terminal, starting from the repository root.
+
 ```sh
-# Start backend server
 cd real-estate-backend
+npm run db:migrate
 npm run dev
+```
 
-# Start frontend
-cd ../hozn-frontend
-
-npx ts-node src/server.ts
-or
+```sh
+cd server
 npm run dev
+```
 
+```sh
+cd client
+npm run dev
 ```
 ## 🛠️ API Endpoints
 
 | Method | Endpoint            | Description                 |
 |--------|---------------------|-----------------------------|
-| POST   | /api/signup         | User Signup                |
-| POST   | /api/login          | User Login                 |
+| POST   | /api/auth/signup    | User Signup                |
+| POST   | /api/auth/login     | User Login                 |
+| GET    | /api/auth/me        | Get the authenticated user |
 | GET    | /api/profile        | Get User Profile           |
 | PUT    | /api/profile/edit   | Edit User Profile          |
 | POST   | /api/property/add   | Add New Property           |
@@ -203,8 +223,9 @@ curl -X POST "http://localhost:5000/api/properties" \
 ### 🏠 Authentication (Auth Routes)
 | Method | Endpoint       | Description           |
 |--------|---------------|-----------------------|
-| POST   | /signup       | Register a new user  |
-| POST   | /login        | Authenticate user    |
+| POST   | /api/auth/signup | Register a new user |
+| POST   | /api/auth/login  | Authenticate user   |
+| GET    | /api/auth/me     | Get the current user |
 
 ### 📄 Profile Routes
 | Method | Endpoint     | Description                |

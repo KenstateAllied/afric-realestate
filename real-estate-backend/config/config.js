@@ -26,7 +26,7 @@ const environment = (database) =>
     : { ...common, database };
 
 module.exports = {
-  development: environment(process.env.DB_NAME || "real_estate_db"),
-  test: environment(process.env.DB_NAME_TEST || "real_estate_db_test"),
-  production: environment(process.env.DB_NAME_PROD || "real_estate_db_prod"),
+  development: environment(process.env.DB_NAME || "estate"),
+  test: environment(process.env.DB_NAME_TEST || "estate_test"),
+  production: environment(process.env.DB_NAME_PROD || "estate_db_prod"),
 };

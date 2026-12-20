@@ -21,7 +21,7 @@ function createSequelizeFromEnvironment(): Sequelize {
   }
 
   return new Sequelize({
-    database: process.env.DB_NAME || "real_estate_db",
+    database: process.env.DB_NAME || "estate",
     username: process.env.DB_USER || "postgres",
     password,
     host: process.env.DB_HOST || "127.0.0.1",

@@ -27,6 +27,12 @@ export class User extends Model {
   })
   termsAccepted!: boolean;
 
+  @Column({
+    type: DataType.STRING,
+    allowNull: false,
+    defaultValue: "tenant",
+  })
+  role!: "tenant" | "manager";
   
   @Column({
     type: DataType.STRING,

@@ -206,6 +206,11 @@ export const createProperty = async (
       ...propertyData
     } = req.body;
 
+    if (!req.user || managerCognitoId !== req.user.id) {
+      res.status(403).json({ message: "Access denied" });
+      return;
+    }
+
     const photoUrls = await Promise.all(
       files.map(async (file) => {
         const uploadParams = {

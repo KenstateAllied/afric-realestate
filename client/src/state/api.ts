@@ -1,4 +1,4 @@
-import { cleanParams, createNewUserInDatabase, withToast } from "@/lib/utils";
+import { cleanParams, withToast } from "@/lib/utils";
 import {
   Application,
   Lease,
@@ -8,21 +8,47 @@ import {
   Tenant,
 } from "@/types/prismaTypes";
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
-import { fetchAuthSession, getCurrentUser } from "aws-amplify/auth";
 import { FiltersState } from ".";
-import { isCognitoConfigured } from "@/lib/amplify";
+import {
+  AUTH_API_BASE_URL,
+  clearAuthToken,
+  getAuthToken,
+} from "@/lib/auth";
+
+type AuthApiUser = {
+  id: number;
+  name: string;
+  email: string;
+  role: "tenant" | "manager";
+  phoneNumber: string;
+};
+
+function isAuthApiResponse(value: unknown): value is { user: AuthApiUser } {
+  if (typeof value !== "object" || value === null || !("user" in value)) {
+    return false;
+  }
+
+  const user = value.user;
+  return (
+    typeof user === "object" &&
+    user !== null &&
+    "id" in user &&
+    typeof user.id === "number" &&
+    "name" in user &&
+    typeof user.name === "string" &&
+    "email" in user &&
+    typeof user.email === "string" &&
+    "role" in user &&
+    (user.role === "tenant" || user.role === "manager")
+  );
+}
 
 export const api = createApi({
   baseQuery: fetchBaseQuery({
     baseUrl: process.env.NEXT_PUBLIC_API_BASE_URL,
     prepareHeaders: async (headers) => {
-      if (!isCognitoConfigured) return headers;
-
-      const session = await fetchAuthSession();
-      const { idToken } = session.tokens ?? {};
-      if (idToken) {
-        headers.set("Authorization", `Bearer ${idToken}`);
-      }
+      const token = getAuthToken();
+      if (token) headers.set("Authorization", `Bearer ${token}`);
       return headers;
     },
   }),
@@ -39,44 +65,65 @@ export const api = createApi({
   endpoints: (build) => ({
     getAuthUser: build.query<User | null, void>({
       queryFn: async (_, _queryApi, _extraoptions, fetchWithBQ) => {
-        if (!isCognitoConfigured) return { data: null };
+        if (!getAuthToken()) return { data: null };
 
-        try {
-          const session = await fetchAuthSession();
-          const { idToken } = session.tokens ?? {};
-          const user = await getCurrentUser();
-          const userRole = idToken?.payload["custom:role"] as string;
-
-          const endpoint =
-            userRole === "manager"
-              ? `/managers/${user.userId}`
-              : `/tenants/${user.userId}`;
-
-          let userDetailsResponse = await fetchWithBQ(endpoint);
-
-          // if user doesn't exist, create new user
-          if (
-            userDetailsResponse.error &&
-            userDetailsResponse.error.status === 404
-          ) {
-            userDetailsResponse = await createNewUserInDatabase(
-              user,
-              idToken,
-              userRole,
-              fetchWithBQ
-            );
+        const authResponse = await fetchWithBQ(`${AUTH_API_BASE_URL}/me`);
+        if (authResponse.error) {
+          if (authResponse.error.status === 401) {
+            clearAuthToken();
+            return { data: null };
           }
+          return { error: authResponse.error };
+        }
 
+        if (!isAuthApiResponse(authResponse.data)) {
           return {
-            data: {
-              cognitoInfo: { ...user },
-              userInfo: userDetailsResponse.data as Tenant | Manager,
-              userRole,
+            error: {
+              status: "CUSTOM_ERROR",
+              error: "Authentication service returned an invalid user response.",
             },
           };
-        } catch (error: any) {
-          return { error: error.message || "Could not fetch user data" };
         }
+
+        const user = authResponse.data.user;
+        const userId = String(user.id);
+        const endpoint =
+          user.role === "manager"
+            ? `/managers/${userId}`
+            : `/tenants/${userId}`;
+        let userDetailsResponse = await fetchWithBQ(endpoint);
+
+        if (
+          userDetailsResponse.error &&
+          userDetailsResponse.error.status === 404
+        ) {
+          userDetailsResponse = await fetchWithBQ({
+            url: user.role === "manager" ? "/managers" : "/tenants",
+            method: "POST",
+            body: {
+              cognitoId: userId,
+              name: user.name,
+              email: user.email,
+              phoneNumber: user.phoneNumber,
+            },
+          });
+        }
+
+        if (userDetailsResponse.error) {
+          return { error: userDetailsResponse.error };
+        }
+
+        return {
+          data: {
+            authInfo: {
+              userId,
+              username: user.name,
+              email: user.email,
+            },
+            userInfo: userDetailsResponse.data as Tenant | Manager,
+            userRole: user.role,
+          },
+        };
       },
     }),
 

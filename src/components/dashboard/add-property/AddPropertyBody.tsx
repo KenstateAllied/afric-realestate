@@ -1,4 +1,5 @@
 "use client"
+import { useState, ChangeEvent } from "react"
 import DashboardHeaderTwo from "@/layouts/headers/dashboard/DashboardHeaderTwo"
 import Overview from "./Overview"
 import ListingDetails from "./ListingDetails"
@@ -7,6 +8,22 @@ import SelectAmenities from "./SelectAmenities"
 import AddressAndLocation from "../profile/AddressAndLocation"
 
 const AddPropertyBody = () => {
+   const [files, setFiles] = useState<{ file: File; preview: string }[]>([])
+
+   const handleFiles = (e: ChangeEvent<HTMLInputElement>) => {
+      const picked = Array.from(e.target.files ?? []).map(file => ({
+         file,
+         preview: URL.createObjectURL(file),
+      }))
+      setFiles(prev => [...prev, ...picked])
+      e.target.value = "" // lets you pick the same file again
+   }
+
+   const removeFile = (index: number) => {
+      URL.revokeObjectURL(files[index].preview)
+      setFiles(prev => prev.filter((_, i) => i !== index))
+   }
+
    return (
       <div className="dashboard-body">
          <div className="position-relative">
@@ -20,19 +37,24 @@ const AddPropertyBody = () => {
                <div className="dash-input-wrapper mb-20">
                   <label htmlFor="">File Attachment*</label>
 
-                  <div className="attached-file d-flex align-items-center justify-content-between mb-15">
-                     <span>PorpertyImage_01.jpg</span>
-                     <Link href="#" className="remove-btn"><i className="bi bi-x"></i></Link>
-                  </div>
-                  <div className="attached-file d-flex align-items-center justify-content-between mb-15">
-                     <span>PorpertyImage_02.jpg</span>
-                     <Link href="#" className="remove-btn"><i className="bi bi-x"></i></Link>
-                  </div>
+                  {files.map((item, i) => (
+                     <div key={item.preview} className="attached-file d-flex align-items-center justify-content-between mb-15">
+                        <span className="d-flex align-items-center">
+                           {item.file.type.startsWith("image/") && (
+                              <img src={item.preview} alt="" width={50} height={50} className="me-3" style={{ objectFit: "cover" }} />
+                           )}
+                           {item.file.name}
+                        </span>
+                        <button type="button" onClick={() => removeFile(i)} className="remove-btn border-0 bg-transparent" aria-label="Remove file">
+                           <i className="bi bi-x"></i>
+                        </button>
+                     </div>
+                  ))}
                </div>
                <div className="dash-btn-one d-inline-block position-relative me-3">
                   <i className="bi bi-plus"></i>
                   Upload File
-                  <input type="file" id="uploadCV" name="uploadCV" placeholder="" />
+                  <input type="file" id="uploadCV" name="uploadCV" multiple accept=".jpg,.jpeg,.png,.mp4" onChange={handleFiles} />
                </div>
                <small>Upload file .jpg, .png, .mp4</small>
             </div>

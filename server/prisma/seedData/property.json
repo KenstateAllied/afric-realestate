@@ -232,8 +232,8 @@
     "securityDeposit": 900.0,
     "applicationFee": 35.0,
     "photoUrls": [
-      "https://example.com/tinyhouse1.jpg",
-      "https://example.com/tinyhouse2.jpg"
+      "https://res.cloudinary.com/dzc7j0duu/image/upload/v1791472808/dairy_acqbil.jpg",
+      "https://res.cloudinary.com/dzc7j0duu/image/upload/v1791472808/dairy_acqbil.jpg"
     ],
     "amenities": ["WasherDryer", "AirConditioning", "HighSpeedInternet"],
     "highlights": ["SmokeFree"],

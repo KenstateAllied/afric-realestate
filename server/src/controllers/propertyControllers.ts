@@ -43,6 +43,16 @@ export const getProperties = async (
 
     let whereConditions: Prisma.Sql[] = [];
 
+    const county = String(req.query.county ?? "").trim();
+    const city = String(req.query.city ?? "").trim();
+    const suburb = String(req.query.suburb ?? "").trim();
+    if (county) whereConditions.push(Prisma.sql`l.state ILIKE ${`%${county}%`}`);
+    if (city) whereConditions.push(Prisma.sql`l.city ILIKE ${`%${city}%`}`);
+    if (suburb) {
+      const like = `%${suburb}%`;
+      whereConditions.push(Prisma.sql`(p.suburb ILIKE ${like} OR l.address ILIKE ${like})`);
+    }
+
     if (favoriteIds) {
       const favoriteIdsArray = (favoriteIds as string).split(",").map(Number);
       whereConditions.push(
@@ -306,6 +316,8 @@ export const createProperty = async (
           typeof propertyData.highlights === "string"
             ? propertyData.highlights.split(",")
             : [],
+        salePrice: propertyData.salePrice ? parseFloat(propertyData.salePrice) : null,
+        hasTitle: propertyData.hasTitle ? propertyData.hasTitle === "true" : null,
         isPetsAllowed: propertyData.isPetsAllowed === "true",
         isParkingIncluded: propertyData.isParkingIncluded === "true",
         pricePerMonth: parseFloat(propertyData.pricePerMonth),

@@ -94,6 +94,13 @@ export type Amenity = (typeof Amenity)[keyof typeof Amenity]
 
 
 export const PropertyType: {
+  Bedsitter: 'Bedsitter',
+  SQ: 'SQ',
+  OwnCompound: 'OwnCompound',
+  Plot: 'Plot',
+  Land: 'Land',
+  House: 'House',
+  Commercial: 'Commercial',
   Rooms: 'Rooms',
   Tinyhouse: 'Tinyhouse',
   Apartment: 'Apartment',
@@ -123,6 +130,15 @@ export const PaymentStatus: {
 
 export type PaymentStatus = (typeof PaymentStatus)[keyof typeof PaymentStatus]
 
+
+export const PropertyOrientation: {
+  Sale: 'Sale',
+  Rent: 'Rent',
+  Lease: 'Lease'
+};
+
+export type PropertyOrientation = (typeof PropertyOrientation)[keyof typeof PropertyOrientation]
+
 }
 
 export type Highlight = $Enums.Highlight
@@ -144,6 +160,10 @@ export const ApplicationStatus: typeof $Enums.ApplicationStatus
 export type PaymentStatus = $Enums.PaymentStatus
 
 export const PaymentStatus: typeof $Enums.PaymentStatus
+
+export type PropertyOrientation = $Enums.PropertyOrientation
+
+export const PropertyOrientation: typeof $Enums.PropertyOrientation
 
 /**
  * ##  Prisma Client ʲˢ
@@ -1713,6 +1733,7 @@ export namespace Prisma {
   }
 
   export type PropertyAvgAggregateOutputType = {
+    salePrice: number | null
     id: number | null
     pricePerMonth: number | null
     securityDeposit: number | null
@@ -1726,6 +1747,7 @@ export namespace Prisma {
   }
 
   export type PropertySumAggregateOutputType = {
+    salePrice: number | null
     id: number | null
     pricePerMonth: number | null
     securityDeposit: number | null
@@ -1739,6 +1761,12 @@ export namespace Prisma {
   }
 
   export type PropertyMinAggregateOutputType = {
+    suburb: string | null
+    ownerName: string | null
+    ownerPhone: string | null
+    salePrice: number | null
+    hasTitle: boolean | null
+    orientation: $Enums.PropertyOrientation | null
     id: number | null
     name: string | null
     description: string | null
@@ -1759,6 +1787,12 @@ export namespace Prisma {
   }
 
   export type PropertyMaxAggregateOutputType = {
+    suburb: string | null
+    ownerName: string | null
+    ownerPhone: string | null
+    salePrice: number | null
+    hasTitle: boolean | null
+    orientation: $Enums.PropertyOrientation | null
     id: number | null
     name: string | null
     description: string | null
@@ -1779,6 +1813,12 @@ export namespace Prisma {
   }
 
   export type PropertyCountAggregateOutputType = {
+    suburb: number
+    ownerName: number
+    ownerPhone: number
+    salePrice: number
+    hasTitle: number
+    orientation: number
     id: number
     name: number
     description: number
@@ -1804,6 +1844,7 @@ export namespace Prisma {
 
 
   export type PropertyAvgAggregateInputType = {
+    salePrice?: true
     id?: true
     pricePerMonth?: true
     securityDeposit?: true
@@ -1817,6 +1858,7 @@ export namespace Prisma {
   }
 
   export type PropertySumAggregateInputType = {
+    salePrice?: true
     id?: true
     pricePerMonth?: true
     securityDeposit?: true
@@ -1830,6 +1872,12 @@ export namespace Prisma {
   }
 
   export type PropertyMinAggregateInputType = {
+    suburb?: true
+    ownerName?: true
+    ownerPhone?: true
+    salePrice?: true
+    hasTitle?: true
+    orientation?: true
     id?: true
     name?: true
     description?: true
@@ -1850,6 +1898,12 @@ export namespace Prisma {
   }
 
   export type PropertyMaxAggregateInputType = {
+    suburb?: true
+    ownerName?: true
+    ownerPhone?: true
+    salePrice?: true
+    hasTitle?: true
+    orientation?: true
     id?: true
     name?: true
     description?: true
@@ -1870,6 +1924,12 @@ export namespace Prisma {
   }
 
   export type PropertyCountAggregateInputType = {
+    suburb?: true
+    ownerName?: true
+    ownerPhone?: true
+    salePrice?: true
+    hasTitle?: true
+    orientation?: true
     id?: true
     name?: true
     description?: true
@@ -1980,6 +2040,12 @@ export namespace Prisma {
   }
 
   export type PropertyGroupByOutputType = {
+    suburb: string | null
+    ownerName: string | null
+    ownerPhone: string | null
+    salePrice: number | null
+    hasTitle: boolean | null
+    orientation: $Enums.PropertyOrientation
     id: number
     name: string
     description: string
@@ -2022,6 +2088,12 @@ export namespace Prisma {
 
 
   export type PropertySelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    suburb?: boolean
+    ownerName?: boolean
+    ownerPhone?: boolean
+    salePrice?: boolean
+    hasTitle?: boolean
+    orientation?: boolean
     id?: boolean
     name?: boolean
     description?: boolean
@@ -2052,6 +2124,12 @@ export namespace Prisma {
   }, ExtArgs["result"]["property"]>
 
   export type PropertySelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    suburb?: boolean
+    ownerName?: boolean
+    ownerPhone?: boolean
+    salePrice?: boolean
+    hasTitle?: boolean
+    orientation?: boolean
     id?: boolean
     name?: boolean
     description?: boolean
@@ -2077,6 +2155,12 @@ export namespace Prisma {
   }, ExtArgs["result"]["property"]>
 
   export type PropertySelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    suburb?: boolean
+    ownerName?: boolean
+    ownerPhone?: boolean
+    salePrice?: boolean
+    hasTitle?: boolean
+    orientation?: boolean
     id?: boolean
     name?: boolean
     description?: boolean
@@ -2102,6 +2186,12 @@ export namespace Prisma {
   }, ExtArgs["result"]["property"]>
 
   export type PropertySelectScalar = {
+    suburb?: boolean
+    ownerName?: boolean
+    ownerPhone?: boolean
+    salePrice?: boolean
+    hasTitle?: boolean
+    orientation?: boolean
     id?: boolean
     name?: boolean
     description?: boolean
@@ -2124,7 +2214,7 @@ export namespace Prisma {
     managerCognitoId?: boolean
   }
 
-  export type PropertyOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "description" | "pricePerMonth" | "securityDeposit" | "applicationFee" | "photoUrls" | "amenities" | "highlights" | "isPetsAllowed" | "isParkingIncluded" | "beds" | "baths" | "squareFeet" | "propertyType" | "postedDate" | "averageRating" | "numberOfReviews" | "locationId" | "managerCognitoId", ExtArgs["result"]["property"]>
+  export type PropertyOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"suburb" | "ownerName" | "ownerPhone" | "salePrice" | "hasTitle" | "orientation" | "id" | "name" | "description" | "pricePerMonth" | "securityDeposit" | "applicationFee" | "photoUrls" | "amenities" | "highlights" | "isPetsAllowed" | "isParkingIncluded" | "beds" | "baths" | "squareFeet" | "propertyType" | "postedDate" | "averageRating" | "numberOfReviews" | "locationId" | "managerCognitoId", ExtArgs["result"]["property"]>
   export type PropertyInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     location?: boolean | LocationDefaultArgs<ExtArgs>
     manager?: boolean | ManagerDefaultArgs<ExtArgs>
@@ -2154,6 +2244,12 @@ export namespace Prisma {
       tenants: Prisma.$TenantPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
+      suburb: string | null
+      ownerName: string | null
+      ownerPhone: string | null
+      salePrice: number | null
+      hasTitle: boolean | null
+      orientation: $Enums.PropertyOrientation
       id: number
       name: string
       description: string
@@ -2257,8 +2353,8 @@ export namespace Prisma {
      * // Get first 10 Properties
      * const properties = await prisma.property.findMany({ take: 10 })
      * 
-     * // Only select the `id`
-     * const propertyWithIdOnly = await prisma.property.findMany({ select: { id: true } })
+     * // Only select the `suburb`
+     * const propertyWithSuburbOnly = await prisma.property.findMany({ select: { suburb: true } })
      * 
      */
     findMany<T extends PropertyFindManyArgs>(args?: SelectSubset<T, PropertyFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PropertyPayload<ExtArgs>, T, "findMany", ClientOptions>>
@@ -2302,9 +2398,9 @@ export namespace Prisma {
      *   ]
      * })
      * 
-     * // Create many Properties and only return the `id`
-     * const propertyWithIdOnly = await prisma.property.createManyAndReturn({
-     *   select: { id: true },
+     * // Create many Properties and only return the `suburb`
+     * const propertyWithSuburbOnly = await prisma.property.createManyAndReturn({
+     *   select: { suburb: true },
      *   data: [
      *     // ... provide data here
      *   ]
@@ -2393,9 +2489,9 @@ export namespace Prisma {
      *   ]
      * })
      * 
-     * // Update zero or more Properties and only return the `id`
-     * const propertyWithIdOnly = await prisma.property.updateManyAndReturn({
-     *   select: { id: true },
+     * // Update zero or more Properties and only return the `suburb`
+     * const propertyWithSuburbOnly = await prisma.property.updateManyAndReturn({
+     *   select: { suburb: true },
      *   where: {
      *     // ... provide filter here
      *   },
@@ -2603,6 +2699,12 @@ export namespace Prisma {
    * Fields of the Property model
    */ 
   interface PropertyFieldRefs {
+    readonly suburb: FieldRef<"Property", 'String'>
+    readonly ownerName: FieldRef<"Property", 'String'>
+    readonly ownerPhone: FieldRef<"Property", 'String'>
+    readonly salePrice: FieldRef<"Property", 'Float'>
+    readonly hasTitle: FieldRef<"Property", 'Boolean'>
+    readonly orientation: FieldRef<"Property", 'PropertyOrientation'>
     readonly id: FieldRef<"Property", 'Int'>
     readonly name: FieldRef<"Property", 'String'>
     readonly description: FieldRef<"Property", 'String'>
@@ -9916,6 +10018,12 @@ export namespace Prisma {
 
 
   export const PropertyScalarFieldEnum: {
+    suburb: 'suburb',
+    ownerName: 'ownerName',
+    ownerPhone: 'ownerPhone',
+    salePrice: 'salePrice',
+    hasTitle: 'hasTitle',
+    orientation: 'orientation',
     id: 'id',
     name: 'name',
     description: 'description',
@@ -10047,20 +10155,6 @@ export namespace Prisma {
 
 
   /**
-   * Reference to a field of type 'Int'
-   */
-  export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int'>
-    
-
-
-  /**
-   * Reference to a field of type 'Int[]'
-   */
-  export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
-    
-
-
-  /**
    * Reference to a field of type 'String'
    */
   export type StringFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'String'>
@@ -10089,6 +10183,41 @@ export namespace Prisma {
 
 
   /**
+   * Reference to a field of type 'Boolean'
+   */
+  export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
+    
+
+
+  /**
+   * Reference to a field of type 'PropertyOrientation'
+   */
+  export type EnumPropertyOrientationFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PropertyOrientation'>
+    
+
+
+  /**
+   * Reference to a field of type 'PropertyOrientation[]'
+   */
+  export type ListEnumPropertyOrientationFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PropertyOrientation[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'Int'
+   */
+  export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int'>
+    
+
+
+  /**
+   * Reference to a field of type 'Int[]'
+   */
+  export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
+    
+
+
+  /**
    * Reference to a field of type 'Amenity[]'
    */
   export type ListEnumAmenityFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Amenity[]'>
@@ -10113,13 +10242,6 @@ export namespace Prisma {
    * Reference to a field of type 'Highlight'
    */
   export type EnumHighlightFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Highlight'>
-    
-
-
-  /**
-   * Reference to a field of type 'Boolean'
-   */
-  export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
     
 
 
@@ -10186,6 +10308,12 @@ export namespace Prisma {
     AND?: PropertyWhereInput | PropertyWhereInput[]
     OR?: PropertyWhereInput[]
     NOT?: PropertyWhereInput | PropertyWhereInput[]
+    suburb?: StringNullableFilter<"Property"> | string | null
+    ownerName?: StringNullableFilter<"Property"> | string | null
+    ownerPhone?: StringNullableFilter<"Property"> | string | null
+    salePrice?: FloatNullableFilter<"Property"> | number | null
+    hasTitle?: BoolNullableFilter<"Property"> | boolean | null
+    orientation?: EnumPropertyOrientationFilter<"Property"> | $Enums.PropertyOrientation
     id?: IntFilter<"Property"> | number
     name?: StringFilter<"Property"> | string
     description?: StringFilter<"Property"> | string
@@ -10215,6 +10343,12 @@ export namespace Prisma {
   }
 
   export type PropertyOrderByWithRelationInput = {
+    suburb?: SortOrderInput | SortOrder
+    ownerName?: SortOrderInput | SortOrder
+    ownerPhone?: SortOrderInput | SortOrder
+    salePrice?: SortOrderInput | SortOrder
+    hasTitle?: SortOrderInput | SortOrder
+    orientation?: SortOrder
     id?: SortOrder
     name?: SortOrder
     description?: SortOrder
@@ -10248,6 +10382,12 @@ export namespace Prisma {
     AND?: PropertyWhereInput | PropertyWhereInput[]
     OR?: PropertyWhereInput[]
     NOT?: PropertyWhereInput | PropertyWhereInput[]
+    suburb?: StringNullableFilter<"Property"> | string | null
+    ownerName?: StringNullableFilter<"Property"> | string | null
+    ownerPhone?: StringNullableFilter<"Property"> | string | null
+    salePrice?: FloatNullableFilter<"Property"> | number | null
+    hasTitle?: BoolNullableFilter<"Property"> | boolean | null
+    orientation?: EnumPropertyOrientationFilter<"Property"> | $Enums.PropertyOrientation
     name?: StringFilter<"Property"> | string
     description?: StringFilter<"Property"> | string
     pricePerMonth?: FloatFilter<"Property"> | number
@@ -10276,6 +10416,12 @@ export namespace Prisma {
   }, "id">
 
   export type PropertyOrderByWithAggregationInput = {
+    suburb?: SortOrderInput | SortOrder
+    ownerName?: SortOrderInput | SortOrder
+    ownerPhone?: SortOrderInput | SortOrder
+    salePrice?: SortOrderInput | SortOrder
+    hasTitle?: SortOrderInput | SortOrder
+    orientation?: SortOrder
     id?: SortOrder
     name?: SortOrder
     description?: SortOrder
@@ -10307,6 +10453,12 @@ export namespace Prisma {
     AND?: PropertyScalarWhereWithAggregatesInput | PropertyScalarWhereWithAggregatesInput[]
     OR?: PropertyScalarWhereWithAggregatesInput[]
     NOT?: PropertyScalarWhereWithAggregatesInput | PropertyScalarWhereWithAggregatesInput[]
+    suburb?: StringNullableWithAggregatesFilter<"Property"> | string | null
+    ownerName?: StringNullableWithAggregatesFilter<"Property"> | string | null
+    ownerPhone?: StringNullableWithAggregatesFilter<"Property"> | string | null
+    salePrice?: FloatNullableWithAggregatesFilter<"Property"> | number | null
+    hasTitle?: BoolNullableWithAggregatesFilter<"Property"> | boolean | null
+    orientation?: EnumPropertyOrientationWithAggregatesFilter<"Property"> | $Enums.PropertyOrientation
     id?: IntWithAggregatesFilter<"Property"> | number
     name?: StringWithAggregatesFilter<"Property"> | string
     description?: StringWithAggregatesFilter<"Property"> | string
@@ -10746,6 +10898,12 @@ export namespace Prisma {
   }
 
   export type PropertyCreateInput = {
+    suburb?: string | null
+    ownerName?: string | null
+    ownerPhone?: string | null
+    salePrice?: number | null
+    hasTitle?: boolean | null
+    orientation?: $Enums.PropertyOrientation
     name: string
     description: string
     pricePerMonth: number
@@ -10772,6 +10930,12 @@ export namespace Prisma {
   }
 
   export type PropertyUncheckedCreateInput = {
+    suburb?: string | null
+    ownerName?: string | null
+    ownerPhone?: string | null
+    salePrice?: number | null
+    hasTitle?: boolean | null
+    orientation?: $Enums.PropertyOrientation
     id?: number
     name: string
     description: string
@@ -10799,6 +10963,12 @@ export namespace Prisma {
   }
 
   export type PropertyUpdateInput = {
+    suburb?: NullableStringFieldUpdateOperationsInput | string | null
+    ownerName?: NullableStringFieldUpdateOperationsInput | string | null
+    ownerPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    salePrice?: NullableFloatFieldUpdateOperationsInput | number | null
+    hasTitle?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    orientation?: EnumPropertyOrientationFieldUpdateOperationsInput | $Enums.PropertyOrientation
     name?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
     pricePerMonth?: FloatFieldUpdateOperationsInput | number
@@ -10825,6 +10995,12 @@ export namespace Prisma {
   }
 
   export type PropertyUncheckedUpdateInput = {
+    suburb?: NullableStringFieldUpdateOperationsInput | string | null
+    ownerName?: NullableStringFieldUpdateOperationsInput | string | null
+    ownerPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    salePrice?: NullableFloatFieldUpdateOperationsInput | number | null
+    hasTitle?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    orientation?: EnumPropertyOrientationFieldUpdateOperationsInput | $Enums.PropertyOrientation
     id?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
@@ -10852,6 +11028,12 @@ export namespace Prisma {
   }
 
   export type PropertyCreateManyInput = {
+    suburb?: string | null
+    ownerName?: string | null
+    ownerPhone?: string | null
+    salePrice?: number | null
+    hasTitle?: boolean | null
+    orientation?: $Enums.PropertyOrientation
     id?: number
     name: string
     description: string
@@ -10875,6 +11057,12 @@ export namespace Prisma {
   }
 
   export type PropertyUpdateManyMutationInput = {
+    suburb?: NullableStringFieldUpdateOperationsInput | string | null
+    ownerName?: NullableStringFieldUpdateOperationsInput | string | null
+    ownerPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    salePrice?: NullableFloatFieldUpdateOperationsInput | number | null
+    hasTitle?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    orientation?: EnumPropertyOrientationFieldUpdateOperationsInput | $Enums.PropertyOrientation
     name?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
     pricePerMonth?: FloatFieldUpdateOperationsInput | number
@@ -10895,6 +11083,12 @@ export namespace Prisma {
   }
 
   export type PropertyUncheckedUpdateManyInput = {
+    suburb?: NullableStringFieldUpdateOperationsInput | string | null
+    ownerName?: NullableStringFieldUpdateOperationsInput | string | null
+    ownerPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    salePrice?: NullableFloatFieldUpdateOperationsInput | number | null
+    hasTitle?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    orientation?: EnumPropertyOrientationFieldUpdateOperationsInput | $Enums.PropertyOrientation
     id?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
@@ -11303,6 +11497,44 @@ export namespace Prisma {
     leaseId?: IntFieldUpdateOperationsInput | number
   }
 
+  export type StringNullableFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel> | null
+    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    contains?: string | StringFieldRefInput<$PrismaModel>
+    startsWith?: string | StringFieldRefInput<$PrismaModel>
+    endsWith?: string | StringFieldRefInput<$PrismaModel>
+    mode?: QueryMode
+    not?: NestedStringNullableFilter<$PrismaModel> | string | null
+  }
+
+  export type FloatNullableFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatNullableFilter<$PrismaModel> | number | null
+  }
+
+  export type BoolNullableFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel> | null
+    not?: NestedBoolNullableFilter<$PrismaModel> | boolean | null
+  }
+
+  export type EnumPropertyOrientationFilter<$PrismaModel = never> = {
+    equals?: $Enums.PropertyOrientation | EnumPropertyOrientationFieldRefInput<$PrismaModel>
+    in?: $Enums.PropertyOrientation[] | ListEnumPropertyOrientationFieldRefInput<$PrismaModel>
+    notIn?: $Enums.PropertyOrientation[] | ListEnumPropertyOrientationFieldRefInput<$PrismaModel>
+    not?: NestedEnumPropertyOrientationFilter<$PrismaModel> | $Enums.PropertyOrientation
+  }
+
   export type IntFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel>
     in?: number[] | ListIntFieldRefInput<$PrismaModel>
@@ -11387,17 +11619,6 @@ export namespace Prisma {
     not?: NestedDateTimeFilter<$PrismaModel> | Date | string
   }
 
-  export type FloatNullableFilter<$PrismaModel = never> = {
-    equals?: number | FloatFieldRefInput<$PrismaModel> | null
-    in?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
-    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
-    lt?: number | FloatFieldRefInput<$PrismaModel>
-    lte?: number | FloatFieldRefInput<$PrismaModel>
-    gt?: number | FloatFieldRefInput<$PrismaModel>
-    gte?: number | FloatFieldRefInput<$PrismaModel>
-    not?: NestedFloatNullableFilter<$PrismaModel> | number | null
-  }
-
   export type IntNullableFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel> | null
     in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
@@ -11455,6 +11676,12 @@ export namespace Prisma {
   }
 
   export type PropertyCountOrderByAggregateInput = {
+    suburb?: SortOrder
+    ownerName?: SortOrder
+    ownerPhone?: SortOrder
+    salePrice?: SortOrder
+    hasTitle?: SortOrder
+    orientation?: SortOrder
     id?: SortOrder
     name?: SortOrder
     description?: SortOrder
@@ -11478,6 +11705,7 @@ export namespace Prisma {
   }
 
   export type PropertyAvgOrderByAggregateInput = {
+    salePrice?: SortOrder
     id?: SortOrder
     pricePerMonth?: SortOrder
     securityDeposit?: SortOrder
@@ -11491,6 +11719,12 @@ export namespace Prisma {
   }
 
   export type PropertyMaxOrderByAggregateInput = {
+    suburb?: SortOrder
+    ownerName?: SortOrder
+    ownerPhone?: SortOrder
+    salePrice?: SortOrder
+    hasTitle?: SortOrder
+    orientation?: SortOrder
     id?: SortOrder
     name?: SortOrder
     description?: SortOrder
@@ -11511,6 +11745,12 @@ export namespace Prisma {
   }
 
   export type PropertyMinOrderByAggregateInput = {
+    suburb?: SortOrder
+    ownerName?: SortOrder
+    ownerPhone?: SortOrder
+    salePrice?: SortOrder
+    hasTitle?: SortOrder
+    orientation?: SortOrder
     id?: SortOrder
     name?: SortOrder
     description?: SortOrder
@@ -11531,6 +11771,7 @@ export namespace Prisma {
   }
 
   export type PropertySumOrderByAggregateInput = {
+    salePrice?: SortOrder
     id?: SortOrder
     pricePerMonth?: SortOrder
     securityDeposit?: SortOrder
@@ -11541,6 +11782,58 @@ export namespace Prisma {
     averageRating?: SortOrder
     numberOfReviews?: SortOrder
     locationId?: SortOrder
+  }
+
+  export type StringNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel> | null
+    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    contains?: string | StringFieldRefInput<$PrismaModel>
+    startsWith?: string | StringFieldRefInput<$PrismaModel>
+    endsWith?: string | StringFieldRefInput<$PrismaModel>
+    mode?: QueryMode
+    not?: NestedStringNullableWithAggregatesFilter<$PrismaModel> | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedStringNullableFilter<$PrismaModel>
+    _max?: NestedStringNullableFilter<$PrismaModel>
+  }
+
+  export type FloatNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatNullableWithAggregatesFilter<$PrismaModel> | number | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _avg?: NestedFloatNullableFilter<$PrismaModel>
+    _sum?: NestedFloatNullableFilter<$PrismaModel>
+    _min?: NestedFloatNullableFilter<$PrismaModel>
+    _max?: NestedFloatNullableFilter<$PrismaModel>
+  }
+
+  export type BoolNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel> | null
+    not?: NestedBoolNullableWithAggregatesFilter<$PrismaModel> | boolean | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedBoolNullableFilter<$PrismaModel>
+    _max?: NestedBoolNullableFilter<$PrismaModel>
+  }
+
+  export type EnumPropertyOrientationWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.PropertyOrientation | EnumPropertyOrientationFieldRefInput<$PrismaModel>
+    in?: $Enums.PropertyOrientation[] | ListEnumPropertyOrientationFieldRefInput<$PrismaModel>
+    notIn?: $Enums.PropertyOrientation[] | ListEnumPropertyOrientationFieldRefInput<$PrismaModel>
+    not?: NestedEnumPropertyOrientationWithAggregatesFilter<$PrismaModel> | $Enums.PropertyOrientation
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumPropertyOrientationFilter<$PrismaModel>
+    _max?: NestedEnumPropertyOrientationFilter<$PrismaModel>
   }
 
   export type IntWithAggregatesFilter<$PrismaModel = never> = {
@@ -11623,22 +11916,6 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedDateTimeFilter<$PrismaModel>
     _max?: NestedDateTimeFilter<$PrismaModel>
-  }
-
-  export type FloatNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: number | FloatFieldRefInput<$PrismaModel> | null
-    in?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
-    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
-    lt?: number | FloatFieldRefInput<$PrismaModel>
-    lte?: number | FloatFieldRefInput<$PrismaModel>
-    gt?: number | FloatFieldRefInput<$PrismaModel>
-    gte?: number | FloatFieldRefInput<$PrismaModel>
-    not?: NestedFloatNullableWithAggregatesFilter<$PrismaModel> | number | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _avg?: NestedFloatNullableFilter<$PrismaModel>
-    _sum?: NestedFloatNullableFilter<$PrismaModel>
-    _min?: NestedFloatNullableFilter<$PrismaModel>
-    _max?: NestedFloatNullableFilter<$PrismaModel>
   }
 
   export type IntNullableWithAggregatesFilter<$PrismaModel = never> = {
@@ -11773,21 +12050,6 @@ export namespace Prisma {
     not?: NestedEnumApplicationStatusFilter<$PrismaModel> | $Enums.ApplicationStatus
   }
 
-  export type StringNullableFilter<$PrismaModel = never> = {
-    equals?: string | StringFieldRefInput<$PrismaModel> | null
-    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
-    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
-    lt?: string | StringFieldRefInput<$PrismaModel>
-    lte?: string | StringFieldRefInput<$PrismaModel>
-    gt?: string | StringFieldRefInput<$PrismaModel>
-    gte?: string | StringFieldRefInput<$PrismaModel>
-    contains?: string | StringFieldRefInput<$PrismaModel>
-    startsWith?: string | StringFieldRefInput<$PrismaModel>
-    endsWith?: string | StringFieldRefInput<$PrismaModel>
-    mode?: QueryMode
-    not?: NestedStringNullableFilter<$PrismaModel> | string | null
-  }
-
   export type PropertyScalarRelationFilter = {
     is?: PropertyWhereInput
     isNot?: PropertyWhereInput
@@ -11862,24 +12124,6 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumApplicationStatusFilter<$PrismaModel>
     _max?: NestedEnumApplicationStatusFilter<$PrismaModel>
-  }
-
-  export type StringNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: string | StringFieldRefInput<$PrismaModel> | null
-    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
-    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
-    lt?: string | StringFieldRefInput<$PrismaModel>
-    lte?: string | StringFieldRefInput<$PrismaModel>
-    gt?: string | StringFieldRefInput<$PrismaModel>
-    gte?: string | StringFieldRefInput<$PrismaModel>
-    contains?: string | StringFieldRefInput<$PrismaModel>
-    startsWith?: string | StringFieldRefInput<$PrismaModel>
-    endsWith?: string | StringFieldRefInput<$PrismaModel>
-    mode?: QueryMode
-    not?: NestedStringNullableWithAggregatesFilter<$PrismaModel> | string | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedStringNullableFilter<$PrismaModel>
-    _max?: NestedStringNullableFilter<$PrismaModel>
   }
 
   export type ApplicationNullableScalarRelationFilter = {
@@ -12081,6 +12325,26 @@ export namespace Prisma {
     connect?: TenantWhereUniqueInput | TenantWhereUniqueInput[]
   }
 
+  export type NullableStringFieldUpdateOperationsInput = {
+    set?: string | null
+  }
+
+  export type NullableFloatFieldUpdateOperationsInput = {
+    set?: number | null
+    increment?: number
+    decrement?: number
+    multiply?: number
+    divide?: number
+  }
+
+  export type NullableBoolFieldUpdateOperationsInput = {
+    set?: boolean | null
+  }
+
+  export type EnumPropertyOrientationFieldUpdateOperationsInput = {
+    set?: $Enums.PropertyOrientation
+  }
+
   export type StringFieldUpdateOperationsInput = {
     set?: string
   }
@@ -12126,14 +12390,6 @@ export namespace Prisma {
 
   export type DateTimeFieldUpdateOperationsInput = {
     set?: Date | string
-  }
-
-  export type NullableFloatFieldUpdateOperationsInput = {
-    set?: number | null
-    increment?: number
-    decrement?: number
-    multiply?: number
-    divide?: number
   }
 
   export type NullableIntFieldUpdateOperationsInput = {
@@ -12517,10 +12773,6 @@ export namespace Prisma {
     set?: $Enums.ApplicationStatus
   }
 
-  export type NullableStringFieldUpdateOperationsInput = {
-    set?: string | null
-  }
-
   export type PropertyUpdateOneRequiredWithoutApplicationsNestedInput = {
     create?: XOR<PropertyCreateWithoutApplicationsInput, PropertyUncheckedCreateWithoutApplicationsInput>
     connectOrCreate?: PropertyCreateOrConnectWithoutApplicationsInput
@@ -12667,6 +12919,43 @@ export namespace Prisma {
     update?: XOR<XOR<LeaseUpdateToOneWithWhereWithoutPaymentsInput, LeaseUpdateWithoutPaymentsInput>, LeaseUncheckedUpdateWithoutPaymentsInput>
   }
 
+  export type NestedStringNullableFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel> | null
+    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    contains?: string | StringFieldRefInput<$PrismaModel>
+    startsWith?: string | StringFieldRefInput<$PrismaModel>
+    endsWith?: string | StringFieldRefInput<$PrismaModel>
+    not?: NestedStringNullableFilter<$PrismaModel> | string | null
+  }
+
+  export type NestedFloatNullableFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatNullableFilter<$PrismaModel> | number | null
+  }
+
+  export type NestedBoolNullableFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel> | null
+    not?: NestedBoolNullableFilter<$PrismaModel> | boolean | null
+  }
+
+  export type NestedEnumPropertyOrientationFilter<$PrismaModel = never> = {
+    equals?: $Enums.PropertyOrientation | EnumPropertyOrientationFieldRefInput<$PrismaModel>
+    in?: $Enums.PropertyOrientation[] | ListEnumPropertyOrientationFieldRefInput<$PrismaModel>
+    notIn?: $Enums.PropertyOrientation[] | ListEnumPropertyOrientationFieldRefInput<$PrismaModel>
+    not?: NestedEnumPropertyOrientationFilter<$PrismaModel> | $Enums.PropertyOrientation
+  }
+
   export type NestedIntFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel>
     in?: number[] | ListIntFieldRefInput<$PrismaModel>
@@ -12726,17 +13015,6 @@ export namespace Prisma {
     not?: NestedDateTimeFilter<$PrismaModel> | Date | string
   }
 
-  export type NestedFloatNullableFilter<$PrismaModel = never> = {
-    equals?: number | FloatFieldRefInput<$PrismaModel> | null
-    in?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
-    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
-    lt?: number | FloatFieldRefInput<$PrismaModel>
-    lte?: number | FloatFieldRefInput<$PrismaModel>
-    gt?: number | FloatFieldRefInput<$PrismaModel>
-    gte?: number | FloatFieldRefInput<$PrismaModel>
-    not?: NestedFloatNullableFilter<$PrismaModel> | number | null
-  }
-
   export type NestedIntNullableFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel> | null
     in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
@@ -12746,6 +13024,57 @@ export namespace Prisma {
     gt?: number | IntFieldRefInput<$PrismaModel>
     gte?: number | IntFieldRefInput<$PrismaModel>
     not?: NestedIntNullableFilter<$PrismaModel> | number | null
+  }
+
+  export type NestedStringNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel> | null
+    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    contains?: string | StringFieldRefInput<$PrismaModel>
+    startsWith?: string | StringFieldRefInput<$PrismaModel>
+    endsWith?: string | StringFieldRefInput<$PrismaModel>
+    not?: NestedStringNullableWithAggregatesFilter<$PrismaModel> | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedStringNullableFilter<$PrismaModel>
+    _max?: NestedStringNullableFilter<$PrismaModel>
+  }
+
+  export type NestedFloatNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatNullableWithAggregatesFilter<$PrismaModel> | number | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _avg?: NestedFloatNullableFilter<$PrismaModel>
+    _sum?: NestedFloatNullableFilter<$PrismaModel>
+    _min?: NestedFloatNullableFilter<$PrismaModel>
+    _max?: NestedFloatNullableFilter<$PrismaModel>
+  }
+
+  export type NestedBoolNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel> | null
+    not?: NestedBoolNullableWithAggregatesFilter<$PrismaModel> | boolean | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedBoolNullableFilter<$PrismaModel>
+    _max?: NestedBoolNullableFilter<$PrismaModel>
+  }
+
+  export type NestedEnumPropertyOrientationWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.PropertyOrientation | EnumPropertyOrientationFieldRefInput<$PrismaModel>
+    in?: $Enums.PropertyOrientation[] | ListEnumPropertyOrientationFieldRefInput<$PrismaModel>
+    notIn?: $Enums.PropertyOrientation[] | ListEnumPropertyOrientationFieldRefInput<$PrismaModel>
+    not?: NestedEnumPropertyOrientationWithAggregatesFilter<$PrismaModel> | $Enums.PropertyOrientation
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumPropertyOrientationFilter<$PrismaModel>
+    _max?: NestedEnumPropertyOrientationFilter<$PrismaModel>
   }
 
   export type NestedIntWithAggregatesFilter<$PrismaModel = never> = {
@@ -12829,22 +13158,6 @@ export namespace Prisma {
     _max?: NestedDateTimeFilter<$PrismaModel>
   }
 
-  export type NestedFloatNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: number | FloatFieldRefInput<$PrismaModel> | null
-    in?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
-    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
-    lt?: number | FloatFieldRefInput<$PrismaModel>
-    lte?: number | FloatFieldRefInput<$PrismaModel>
-    gt?: number | FloatFieldRefInput<$PrismaModel>
-    gte?: number | FloatFieldRefInput<$PrismaModel>
-    not?: NestedFloatNullableWithAggregatesFilter<$PrismaModel> | number | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _avg?: NestedFloatNullableFilter<$PrismaModel>
-    _sum?: NestedFloatNullableFilter<$PrismaModel>
-    _min?: NestedFloatNullableFilter<$PrismaModel>
-    _max?: NestedFloatNullableFilter<$PrismaModel>
-  }
-
   export type NestedIntNullableWithAggregatesFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel> | null
     in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
@@ -12868,20 +13181,6 @@ export namespace Prisma {
     not?: NestedEnumApplicationStatusFilter<$PrismaModel> | $Enums.ApplicationStatus
   }
 
-  export type NestedStringNullableFilter<$PrismaModel = never> = {
-    equals?: string | StringFieldRefInput<$PrismaModel> | null
-    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
-    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
-    lt?: string | StringFieldRefInput<$PrismaModel>
-    lte?: string | StringFieldRefInput<$PrismaModel>
-    gt?: string | StringFieldRefInput<$PrismaModel>
-    gte?: string | StringFieldRefInput<$PrismaModel>
-    contains?: string | StringFieldRefInput<$PrismaModel>
-    startsWith?: string | StringFieldRefInput<$PrismaModel>
-    endsWith?: string | StringFieldRefInput<$PrismaModel>
-    not?: NestedStringNullableFilter<$PrismaModel> | string | null
-  }
-
   export type NestedEnumApplicationStatusWithAggregatesFilter<$PrismaModel = never> = {
     equals?: $Enums.ApplicationStatus | EnumApplicationStatusFieldRefInput<$PrismaModel>
     in?: $Enums.ApplicationStatus[] | ListEnumApplicationStatusFieldRefInput<$PrismaModel>
@@ -12890,23 +13189,6 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumApplicationStatusFilter<$PrismaModel>
     _max?: NestedEnumApplicationStatusFilter<$PrismaModel>
-  }
-
-  export type NestedStringNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: string | StringFieldRefInput<$PrismaModel> | null
-    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
-    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
-    lt?: string | StringFieldRefInput<$PrismaModel>
-    lte?: string | StringFieldRefInput<$PrismaModel>
-    gt?: string | StringFieldRefInput<$PrismaModel>
-    gte?: string | StringFieldRefInput<$PrismaModel>
-    contains?: string | StringFieldRefInput<$PrismaModel>
-    startsWith?: string | StringFieldRefInput<$PrismaModel>
-    endsWith?: string | StringFieldRefInput<$PrismaModel>
-    not?: NestedStringNullableWithAggregatesFilter<$PrismaModel> | string | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedStringNullableFilter<$PrismaModel>
-    _max?: NestedStringNullableFilter<$PrismaModel>
   }
 
   export type NestedEnumPaymentStatusFilter<$PrismaModel = never> = {
@@ -13215,6 +13497,12 @@ export namespace Prisma {
   }
 
   export type PropertyCreateWithoutManagerInput = {
+    suburb?: string | null
+    ownerName?: string | null
+    ownerPhone?: string | null
+    salePrice?: number | null
+    hasTitle?: boolean | null
+    orientation?: $Enums.PropertyOrientation
     name: string
     description: string
     pricePerMonth: number
@@ -13240,6 +13528,12 @@ export namespace Prisma {
   }
 
   export type PropertyUncheckedCreateWithoutManagerInput = {
+    suburb?: string | null
+    ownerName?: string | null
+    ownerPhone?: string | null
+    salePrice?: number | null
+    hasTitle?: boolean | null
+    orientation?: $Enums.PropertyOrientation
     id?: number
     name: string
     description: string
@@ -13295,6 +13589,12 @@ export namespace Prisma {
     AND?: PropertyScalarWhereInput | PropertyScalarWhereInput[]
     OR?: PropertyScalarWhereInput[]
     NOT?: PropertyScalarWhereInput | PropertyScalarWhereInput[]
+    suburb?: StringNullableFilter<"Property"> | string | null
+    ownerName?: StringNullableFilter<"Property"> | string | null
+    ownerPhone?: StringNullableFilter<"Property"> | string | null
+    salePrice?: FloatNullableFilter<"Property"> | number | null
+    hasTitle?: BoolNullableFilter<"Property"> | boolean | null
+    orientation?: EnumPropertyOrientationFilter<"Property"> | $Enums.PropertyOrientation
     id?: IntFilter<"Property"> | number
     name?: StringFilter<"Property"> | string
     description?: StringFilter<"Property"> | string
@@ -13318,6 +13618,12 @@ export namespace Prisma {
   }
 
   export type PropertyCreateWithoutTenantsInput = {
+    suburb?: string | null
+    ownerName?: string | null
+    ownerPhone?: string | null
+    salePrice?: number | null
+    hasTitle?: boolean | null
+    orientation?: $Enums.PropertyOrientation
     name: string
     description: string
     pricePerMonth: number
@@ -13343,6 +13649,12 @@ export namespace Prisma {
   }
 
   export type PropertyUncheckedCreateWithoutTenantsInput = {
+    suburb?: string | null
+    ownerName?: string | null
+    ownerPhone?: string | null
+    salePrice?: number | null
+    hasTitle?: boolean | null
+    orientation?: $Enums.PropertyOrientation
     id?: number
     name: string
     description: string
@@ -13374,6 +13686,12 @@ export namespace Prisma {
   }
 
   export type PropertyCreateWithoutFavoritedByInput = {
+    suburb?: string | null
+    ownerName?: string | null
+    ownerPhone?: string | null
+    salePrice?: number | null
+    hasTitle?: boolean | null
+    orientation?: $Enums.PropertyOrientation
     name: string
     description: string
     pricePerMonth: number
@@ -13399,6 +13717,12 @@ export namespace Prisma {
   }
 
   export type PropertyUncheckedCreateWithoutFavoritedByInput = {
+    suburb?: string | null
+    ownerName?: string | null
+    ownerPhone?: string | null
+    salePrice?: number | null
+    hasTitle?: boolean | null
+    orientation?: $Enums.PropertyOrientation
     id?: number
     name: string
     description: string
@@ -13558,6 +13882,12 @@ export namespace Prisma {
   }
 
   export type PropertyCreateWithoutLocationInput = {
+    suburb?: string | null
+    ownerName?: string | null
+    ownerPhone?: string | null
+    salePrice?: number | null
+    hasTitle?: boolean | null
+    orientation?: $Enums.PropertyOrientation
     name: string
     description: string
     pricePerMonth: number
@@ -13583,6 +13913,12 @@ export namespace Prisma {
   }
 
   export type PropertyUncheckedCreateWithoutLocationInput = {
+    suburb?: string | null
+    ownerName?: string | null
+    ownerPhone?: string | null
+    salePrice?: number | null
+    hasTitle?: boolean | null
+    orientation?: $Enums.PropertyOrientation
     id?: number
     name: string
     description: string
@@ -13635,6 +13971,12 @@ export namespace Prisma {
   }
 
   export type PropertyCreateWithoutApplicationsInput = {
+    suburb?: string | null
+    ownerName?: string | null
+    ownerPhone?: string | null
+    salePrice?: number | null
+    hasTitle?: boolean | null
+    orientation?: $Enums.PropertyOrientation
     name: string
     description: string
     pricePerMonth: number
@@ -13660,6 +14002,12 @@ export namespace Prisma {
   }
 
   export type PropertyUncheckedCreateWithoutApplicationsInput = {
+    suburb?: string | null
+    ownerName?: string | null
+    ownerPhone?: string | null
+    salePrice?: number | null
+    hasTitle?: boolean | null
+    orientation?: $Enums.PropertyOrientation
     id?: number
     name: string
     description: string
@@ -13754,6 +14102,12 @@ export namespace Prisma {
   }
 
   export type PropertyUpdateWithoutApplicationsInput = {
+    suburb?: NullableStringFieldUpdateOperationsInput | string | null
+    ownerName?: NullableStringFieldUpdateOperationsInput | string | null
+    ownerPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    salePrice?: NullableFloatFieldUpdateOperationsInput | number | null
+    hasTitle?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    orientation?: EnumPropertyOrientationFieldUpdateOperationsInput | $Enums.PropertyOrientation
     name?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
     pricePerMonth?: FloatFieldUpdateOperationsInput | number
@@ -13779,6 +14133,12 @@ export namespace Prisma {
   }
 
   export type PropertyUncheckedUpdateWithoutApplicationsInput = {
+    suburb?: NullableStringFieldUpdateOperationsInput | string | null
+    ownerName?: NullableStringFieldUpdateOperationsInput | string | null
+    ownerPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    salePrice?: NullableFloatFieldUpdateOperationsInput | number | null
+    hasTitle?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    orientation?: EnumPropertyOrientationFieldUpdateOperationsInput | $Enums.PropertyOrientation
     id?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
@@ -13869,6 +14229,12 @@ export namespace Prisma {
   }
 
   export type PropertyCreateWithoutLeasesInput = {
+    suburb?: string | null
+    ownerName?: string | null
+    ownerPhone?: string | null
+    salePrice?: number | null
+    hasTitle?: boolean | null
+    orientation?: $Enums.PropertyOrientation
     name: string
     description: string
     pricePerMonth: number
@@ -13894,6 +14260,12 @@ export namespace Prisma {
   }
 
   export type PropertyUncheckedCreateWithoutLeasesInput = {
+    suburb?: string | null
+    ownerName?: string | null
+    ownerPhone?: string | null
+    salePrice?: number | null
+    hasTitle?: boolean | null
+    orientation?: $Enums.PropertyOrientation
     id?: number
     name: string
     description: string
@@ -14017,6 +14389,12 @@ export namespace Prisma {
   }
 
   export type PropertyUpdateWithoutLeasesInput = {
+    suburb?: NullableStringFieldUpdateOperationsInput | string | null
+    ownerName?: NullableStringFieldUpdateOperationsInput | string | null
+    ownerPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    salePrice?: NullableFloatFieldUpdateOperationsInput | number | null
+    hasTitle?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    orientation?: EnumPropertyOrientationFieldUpdateOperationsInput | $Enums.PropertyOrientation
     name?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
     pricePerMonth?: FloatFieldUpdateOperationsInput | number
@@ -14042,6 +14420,12 @@ export namespace Prisma {
   }
 
   export type PropertyUncheckedUpdateWithoutLeasesInput = {
+    suburb?: NullableStringFieldUpdateOperationsInput | string | null
+    ownerName?: NullableStringFieldUpdateOperationsInput | string | null
+    ownerPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    salePrice?: NullableFloatFieldUpdateOperationsInput | number | null
+    hasTitle?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    orientation?: EnumPropertyOrientationFieldUpdateOperationsInput | $Enums.PropertyOrientation
     id?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
@@ -14365,6 +14749,12 @@ export namespace Prisma {
   }
 
   export type PropertyCreateManyManagerInput = {
+    suburb?: string | null
+    ownerName?: string | null
+    ownerPhone?: string | null
+    salePrice?: number | null
+    hasTitle?: boolean | null
+    orientation?: $Enums.PropertyOrientation
     id?: number
     name: string
     description: string
@@ -14387,6 +14777,12 @@ export namespace Prisma {
   }
 
   export type PropertyUpdateWithoutManagerInput = {
+    suburb?: NullableStringFieldUpdateOperationsInput | string | null
+    ownerName?: NullableStringFieldUpdateOperationsInput | string | null
+    ownerPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    salePrice?: NullableFloatFieldUpdateOperationsInput | number | null
+    hasTitle?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    orientation?: EnumPropertyOrientationFieldUpdateOperationsInput | $Enums.PropertyOrientation
     name?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
     pricePerMonth?: FloatFieldUpdateOperationsInput | number
@@ -14412,6 +14808,12 @@ export namespace Prisma {
   }
 
   export type PropertyUncheckedUpdateWithoutManagerInput = {
+    suburb?: NullableStringFieldUpdateOperationsInput | string | null
+    ownerName?: NullableStringFieldUpdateOperationsInput | string | null
+    ownerPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    salePrice?: NullableFloatFieldUpdateOperationsInput | number | null
+    hasTitle?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    orientation?: EnumPropertyOrientationFieldUpdateOperationsInput | $Enums.PropertyOrientation
     id?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
@@ -14438,6 +14840,12 @@ export namespace Prisma {
   }
 
   export type PropertyUncheckedUpdateManyWithoutManagerInput = {
+    suburb?: NullableStringFieldUpdateOperationsInput | string | null
+    ownerName?: NullableStringFieldUpdateOperationsInput | string | null
+    ownerPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    salePrice?: NullableFloatFieldUpdateOperationsInput | number | null
+    hasTitle?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    orientation?: EnumPropertyOrientationFieldUpdateOperationsInput | $Enums.PropertyOrientation
     id?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
@@ -14481,6 +14889,12 @@ export namespace Prisma {
   }
 
   export type PropertyUpdateWithoutTenantsInput = {
+    suburb?: NullableStringFieldUpdateOperationsInput | string | null
+    ownerName?: NullableStringFieldUpdateOperationsInput | string | null
+    ownerPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    salePrice?: NullableFloatFieldUpdateOperationsInput | number | null
+    hasTitle?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    orientation?: EnumPropertyOrientationFieldUpdateOperationsInput | $Enums.PropertyOrientation
     name?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
     pricePerMonth?: FloatFieldUpdateOperationsInput | number
@@ -14506,6 +14920,12 @@ export namespace Prisma {
   }
 
   export type PropertyUncheckedUpdateWithoutTenantsInput = {
+    suburb?: NullableStringFieldUpdateOperationsInput | string | null
+    ownerName?: NullableStringFieldUpdateOperationsInput | string | null
+    ownerPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    salePrice?: NullableFloatFieldUpdateOperationsInput | number | null
+    hasTitle?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    orientation?: EnumPropertyOrientationFieldUpdateOperationsInput | $Enums.PropertyOrientation
     id?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
@@ -14532,6 +14952,12 @@ export namespace Prisma {
   }
 
   export type PropertyUncheckedUpdateManyWithoutTenantsInput = {
+    suburb?: NullableStringFieldUpdateOperationsInput | string | null
+    ownerName?: NullableStringFieldUpdateOperationsInput | string | null
+    ownerPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    salePrice?: NullableFloatFieldUpdateOperationsInput | number | null
+    hasTitle?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    orientation?: EnumPropertyOrientationFieldUpdateOperationsInput | $Enums.PropertyOrientation
     id?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
@@ -14555,6 +14981,12 @@ export namespace Prisma {
   }
 
   export type PropertyUpdateWithoutFavoritedByInput = {
+    suburb?: NullableStringFieldUpdateOperationsInput | string | null
+    ownerName?: NullableStringFieldUpdateOperationsInput | string | null
+    ownerPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    salePrice?: NullableFloatFieldUpdateOperationsInput | number | null
+    hasTitle?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    orientation?: EnumPropertyOrientationFieldUpdateOperationsInput | $Enums.PropertyOrientation
     name?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
     pricePerMonth?: FloatFieldUpdateOperationsInput | number
@@ -14580,6 +15012,12 @@ export namespace Prisma {
   }
 
   export type PropertyUncheckedUpdateWithoutFavoritedByInput = {
+    suburb?: NullableStringFieldUpdateOperationsInput | string | null
+    ownerName?: NullableStringFieldUpdateOperationsInput | string | null
+    ownerPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    salePrice?: NullableFloatFieldUpdateOperationsInput | number | null
+    hasTitle?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    orientation?: EnumPropertyOrientationFieldUpdateOperationsInput | $Enums.PropertyOrientation
     id?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
@@ -14606,6 +15044,12 @@ export namespace Prisma {
   }
 
   export type PropertyUncheckedUpdateManyWithoutFavoritedByInput = {
+    suburb?: NullableStringFieldUpdateOperationsInput | string | null
+    ownerName?: NullableStringFieldUpdateOperationsInput | string | null
+    ownerPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    salePrice?: NullableFloatFieldUpdateOperationsInput | number | null
+    hasTitle?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    orientation?: EnumPropertyOrientationFieldUpdateOperationsInput | $Enums.PropertyOrientation
     id?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
@@ -14694,6 +15138,12 @@ export namespace Prisma {
   }
 
   export type PropertyUpdateWithoutLocationInput = {
+    suburb?: NullableStringFieldUpdateOperationsInput | string | null
+    ownerName?: NullableStringFieldUpdateOperationsInput | string | null
+    ownerPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    salePrice?: NullableFloatFieldUpdateOperationsInput | number | null
+    hasTitle?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    orientation?: EnumPropertyOrientationFieldUpdateOperationsInput | $Enums.PropertyOrientation
     name?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
     pricePerMonth?: FloatFieldUpdateOperationsInput | number
@@ -14719,6 +15169,12 @@ export namespace Prisma {
   }
 
   export type PropertyUncheckedUpdateWithoutLocationInput = {
+    suburb?: NullableStringFieldUpdateOperationsInput | string | null
+    ownerName?: NullableStringFieldUpdateOperationsInput | string | null
+    ownerPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    salePrice?: NullableFloatFieldUpdateOperationsInput | number | null
+    hasTitle?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    orientation?: EnumPropertyOrientationFieldUpdateOperationsInput | $Enums.PropertyOrientation
     id?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
@@ -14745,6 +15201,12 @@ export namespace Prisma {
   }
 
   export type PropertyCreateManyLocationInput = {
+    suburb?: string | null
+    ownerName?: string | null
+    ownerPhone?: string | null
+    salePrice?: number | null
+    hasTitle?: boolean | null
+    orientation?: $Enums.PropertyOrientation
     id?: number
     name: string
     description: string
@@ -14767,6 +15229,12 @@ export namespace Prisma {
   }
 
   export type PropertyUncheckedUpdateManyWithoutLocationInput = {
+    suburb?: NullableStringFieldUpdateOperationsInput | string | null
+    ownerName?: NullableStringFieldUpdateOperationsInput | string | null
+    ownerPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    salePrice?: NullableFloatFieldUpdateOperationsInput | number | null
+    hasTitle?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    orientation?: EnumPropertyOrientationFieldUpdateOperationsInput | $Enums.PropertyOrientation
     id?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string

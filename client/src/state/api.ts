@@ -134,7 +134,9 @@ export const api = createApi({
     >({
       query: (filters) => {
         const params = cleanParams({
-          location: filters.location,
+          county: filters.county,
+          city: filters.city,
+          suburb: filters.suburb,
           priceMin: filters.priceRange?.[0],
           priceMax: filters.priceRange?.[1],
           beds: filters.beds,
@@ -145,8 +147,6 @@ export const api = createApi({
           amenities: filters.amenities?.join(","),
           availableFrom: filters.availableFrom,
           favoriteIds: filters.favoriteIds?.join(","),
-          latitude: filters.coordinates?.[1],
-          longitude: filters.coordinates?.[0],
         });
 
         return { url: "properties", params };

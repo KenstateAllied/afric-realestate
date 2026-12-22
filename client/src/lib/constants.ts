@@ -25,6 +25,7 @@ import {
 } from "lucide-react";
 
 export enum AmenityEnum {
+  Kitchen = "Kitchen",
   WasherDryer = "WasherDryer",
   AirConditioning = "AirConditioning",
   Dishwasher = "Dishwasher",
@@ -41,6 +42,7 @@ export enum AmenityEnum {
 }
 
 export const AmenityIcons: Record<AmenityEnum, LucideIcon> = {
+  Kitchen: Home,
   WasherDryer: Waves,
   AirConditioning: Thermometer,
   Dishwasher: Waves,

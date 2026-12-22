@@ -28,6 +28,7 @@ enum Highlight {
 }
 
 enum Amenity {
+  Kitchen
   WasherDryer
   AirConditioning
   Dishwasher
@@ -44,6 +45,13 @@ enum Amenity {
 }
 
 enum PropertyType {
+  Bedsitter
+  SQ
+  OwnCompound
+  Plot
+  Land
+  House
+  Commercial
   Rooms
   Tinyhouse
   Apartment
@@ -65,7 +73,19 @@ enum PaymentStatus {
   Overdue
 }
 
+enum PropertyOrientation {
+  Sale
+  Rent
+  Lease
+}
+
 model Property {
+  suburb     String?
+  ownerName  String?
+  ownerPhone String?
+  salePrice Float?
+  hasTitle  Boolean?
+  orientation PropertyOrientation @default(Rent)
   id                Int          @id @default(autoincrement())
   name              String
   description       String

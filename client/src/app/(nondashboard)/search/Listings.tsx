@@ -58,7 +58,7 @@ const Listings = () => {
       <h3 className="text-sm px-4 font-bold">
         {properties.length}{" "}
         <span className="text-gray-700 font-normal">
-          Places in {filters.location}
+          Places in {[filters.suburb, filters.city, filters.county].filter(Boolean).join(", ") || "all areas"}
         </span>
       </h3>
       <div className="flex">

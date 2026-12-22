@@ -1,0 +1,1 @@
+ALTER TYPE "Amenity" ADD VALUE IF NOT EXISTS 'Kitchen';

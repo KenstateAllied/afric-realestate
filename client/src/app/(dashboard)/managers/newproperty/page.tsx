@@ -13,6 +13,9 @@ import { Button } from "@/components/ui/button";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 
+import SaleForm from "./SaleForm";
+import RentForm from "./RentForm";
+
 const NewProperty = () => {
   const router = useRouter();
   const [createProperty] = useCreatePropertyMutation();
@@ -21,6 +24,7 @@ const NewProperty = () => {
   const form = useForm<PropertyFormData>({
     resolver: zodResolver(propertySchema),
     defaultValues: {
+      orientation: "Rent",
       name: "",
       description: "",
       pricePerMonth: 1000,
@@ -71,6 +75,7 @@ const NewProperty = () => {
     }
 
     const errorData =
+      result.error &&
       "data" in result.error &&
       typeof result.error.data === "object" &&
       result.error.data !== null &&
@@ -80,6 +85,14 @@ const NewProperty = () => {
         : null;
     toast.error(errorData || "Failed to create property.");
   };
+
+  if (form.watch("orientation") === "Rent") {
+    return <RentForm onOrientationChange={(value) => form.setValue("orientation", value)} />;
+  }
+
+  if (form.watch("orientation") === "Sale") {
+    return <SaleForm onOrientationChange={(value) => form.setValue("orientation", value)} />;
+  }
 
   return (
     <div className="dashboard-container">
@@ -97,6 +110,15 @@ const NewProperty = () => {
             <div>
               <h2 className="text-lg font-semibold mb-4">Basic Information</h2>
               <div className="space-y-4">
+                <CustomFormField
+                  name="orientation"
+                  label="Property Orientation"
+                  type="select"
+                  options={["Sale", "Rent", "Lease"].map((value) => ({
+                    value,
+                    label: value,
+                  }))}
+                />
                 <CustomFormField name="name" label="Property Name" />
                 <CustomFormField
                   name="description"

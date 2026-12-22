@@ -2,6 +2,9 @@ import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 
 export interface FiltersState {
   location: string;
+  county: string;
+  city: string;
+  suburb: string;
   beds: string;
   baths: string;
   propertyType: string;
@@ -20,7 +23,10 @@ interface InitialStateTypes {
 
 export const initialState: InitialStateTypes = {
   filters: {
-    location: "Los Angeles",
+    location: "",
+    county: "",
+    city: "",
+    suburb: "",
     beds: "any",
     baths: "any",
     propertyType: "any",
@@ -28,7 +34,7 @@ export const initialState: InitialStateTypes = {
     availableFrom: "any",
     priceRange: [null, null],
     squareFeet: [null, null],
-    coordinates: [-118.25, 34.05],
+    coordinates: [36.82, -1.29],
   },
   isFiltersFullOpen: false,
   viewMode: "grid",

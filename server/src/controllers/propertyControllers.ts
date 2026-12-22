@@ -1,16 +1,25 @@
+import { v2 as cloudinary } from "cloudinary";
 import { Request, Response } from "express";
 import { PrismaClient, Prisma } from "@prisma/client";
 import { wktToGeoJSON } from "@terraformer/wkt";
-import { S3Client } from "@aws-sdk/client-s3";
 import { Location } from "@prisma/client";
-import { Upload } from "@aws-sdk/lib-storage";
 import axios from "axios";
+
+// The SDK reads its credentials from the CLOUDINARY_URL environment variable
+function uploadToCloudinary(buffer: Buffer): Promise<string> {
+  cloudinary.config(true); // re-read env, loaded by dotenv after imports
+  return new Promise((resolve, reject) => {
+    cloudinary.uploader
+      .upload_stream({ folder: "properties" }, (error, result) => {
+        if (error || !result) return reject(error);
+        resolve(result.secure_url);
+      })
+      .end(buffer);
+  });
+}
 
 const prisma = new PrismaClient();
 
-const s3Client = new S3Client({
-  region: process.env.AWS_REGION,
-});
 
 export const getProperties = async (
   req: Request,
@@ -211,11 +220,9 @@ export const createProperty = async (
       return;
     }
 
-    const bucket = process.env.S3_BUCKET_NAME;
-    const region = process.env.AWS_REGION;
     let photoUrls: (string | undefined)[] = [];
 
-    if (files.length > 0 && (!bucket || !region)) {
+    if (files.length > 0 && !process.env.CLOUDINARY_URL) {
       console.warn(
         "Photo uploads are not configured; creating the property without photos."
       );
@@ -223,25 +230,11 @@ export const createProperty = async (
       photoUrls = await Promise.all(
         files.map(async (file) => {
           try {
-            const uploadParams = {
-              Bucket: bucket!,
-              Key: `properties/${Date.now()}-${file.originalname}`,
-              Body: file.buffer,
-              ContentType: file.mimetype,
-            };
-
-            const uploadResult = await new Upload({
-              client: s3Client,
-              params: uploadParams,
-            }).done();
-
-            return uploadResult.Location;
-          } catch (uploadError) {
+            return await uploadToCloudinary(file.buffer);
+          } catch (uploadError: any) {
             console.warn(
               `Failed to upload ${file.originalname}; continuing without it.`,
-              uploadError instanceof Error
-                ? uploadError.message
-                : uploadError
+              uploadError?.message ?? uploadError
             );
             return undefined;
           }

@@ -1,6 +1,7 @@
 "use client";
 
 import Header from "@/components/Header";
+import AddTenantForm from "./AddTenantForm";
 import Loading from "@/components/Loading";
 import {
   Table,
@@ -11,6 +12,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import {
+  useDeletePropertyMutation,
   useGetPaymentsQuery,
   useGetPropertyLeasesQuery,
   useGetPropertyQuery,
@@ -18,12 +20,20 @@ import {
 import { ArrowDownToLine, ArrowLeft, Check, Download } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { useParams } from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
 import React from "react";
 
 const PropertyTenants = () => {
   const { id } = useParams();
   const propertyId = Number(id);
+  const router = useRouter();
+  const [deleteProperty, { isLoading: deleting }] = useDeletePropertyMutation();
+
+  const handleDelete = async () => {
+    if (!window.confirm("Delete this property and its applications? This cannot be undone.")) return;
+    const result = await deleteProperty(propertyId);
+    if (!result.error) router.push("/managers/properties");
+  };
 
   const { data: property, isLoading: propertyLoading } =
     useGetPropertyQuery(propertyId);
@@ -57,10 +67,21 @@ const PropertyTenants = () => {
         <span>Back to Properties</span>
       </Link>
 
+      <button
+        type="button"
+        onClick={handleDelete}
+        disabled={deleting}
+        className="float-right bg-red-600 text-white py-2 px-4 rounded-md hover:bg-red-700 disabled:opacity-50"
+      >
+        {deleting ? "Deleting..." : "Delete Property"}
+      </button>
+
       <Header
         title={property?.name || "My Property"}
         subtitle="Manage tenants and leases for this property"
       />
+
+      <AddTenantForm propertyId={propertyId} />
 
       <div className="w-full space-y-6">
         <div className="mt-8 bg-white rounded-xl shadow-md overflow-hidden p-6">

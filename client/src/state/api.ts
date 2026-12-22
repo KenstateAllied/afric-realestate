@@ -175,6 +175,21 @@ export const api = createApi({
       },
     }),
 
+    deleteProperty: build.mutation<void, number>({
+      query: (id) => ({
+        url: `properties/${id}`,
+        method: "DELETE",
+      }),
+      invalidatesTags: (result, error, id) =>
+        error
+          ? []
+          : [
+              { type: "Properties", id },
+              { type: "Properties", id: "LIST" },
+              { type: "PropertyDetails", id },
+            ],
+    }),
+
     // tenant related endpoints
     getTenant: build.query<Tenant, string>({
       query: (cognitoId) => `tenants/${cognitoId}`,
@@ -295,6 +310,24 @@ export const api = createApi({
       },
     }),
 
+    addTenant: build.mutation<
+      Lease,
+      { propertyId: number; email: string; startDate: string; endDate: string; rent: number }
+    >({
+      query: ({ propertyId, ...body }) => ({
+        url: `properties/${propertyId}/tenants`,
+        method: "POST",
+        body,
+      }),
+      invalidatesTags: ["Leases"],
+      async onQueryStarted(_, { queryFulfilled }) {
+        await withToast(queryFulfilled, {
+          success: "Tenant added.",
+          error: "Could not add the tenant. Check the email and dates.",
+        });
+      },
+    }),
+
     createProperty: build.mutation<Property, FormData>({
       query: (newProperty) => ({
         url: `properties`,
@@ -371,7 +404,13 @@ export const api = createApi({
         method: "PUT",
         body: { status },
       }),
-      invalidatesTags: ["Applications", "Leases"],
+      invalidatesTags: [
+        "Applications",
+        "Leases",
+        "Properties",
+        "PropertyDetails",
+        "Tenants",
+      ],
       async onQueryStarted(_, { queryFulfilled }) {
         await withToast(queryFulfilled, {
           success: "Application status updated successfully!",
@@ -406,6 +445,8 @@ export const {
   useGetCurrentResidencesQuery,
   useGetManagerPropertiesQuery,
   useCreatePropertyMutation,
+  useAddTenantMutation,
+  useDeletePropertyMutation,
   useGetTenantQuery,
   useAddFavoritePropertyMutation,
   useRemoveFavoritePropertyMutation,

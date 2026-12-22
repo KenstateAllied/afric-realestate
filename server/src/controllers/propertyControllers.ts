@@ -328,3 +328,89 @@ export const createProperty = async (
       .json({ message: `Error creating property: ${err.message}` });
   }
 };
+
+export const deleteProperty = async (
+  req: Request,
+  res: Response
+): Promise<void> => {
+  const propertyId = Number(req.params.id);
+  if (!Number.isSafeInteger(propertyId) || propertyId <= 0) {
+    res.status(400).json({ message: "Invalid property ID." });
+    return;
+  }
+
+  if (!req.user) {
+    res.status(401).json({ message: "Unauthorized" });
+    return;
+  }
+
+  const managerCognitoId = req.user.id;
+
+  try {
+    const result = await prisma.$transaction(async (transaction) => {
+      const property = await transaction.property.findUnique({
+        where: { id: propertyId },
+        select: {
+          managerCognitoId: true,
+          locationId: true,
+          _count: {
+            select: {
+              applications: true,
+              leases: true,
+            },
+          },
+        },
+      });
+
+      if (!property) {
+        return { status: 404, message: "Property not found." };
+      }
+
+      if (property.managerCognitoId !== managerCognitoId) {
+        return { status: 403, message: "Access denied." };
+      }
+
+      if (property._count.applications > 0 || property._count.leases > 0) {
+        return {
+          status: 409,
+          message:
+            "This property cannot be deleted while it has applications or leases.",
+        };
+      }
+
+      await transaction.property.delete({ where: { id: propertyId } });
+      await transaction.location.deleteMany({
+        where: {
+          id: property.locationId,
+          properties: { none: {} },
+        },
+      });
+
+      return { status: 204 };
+    });
+
+    if (result.status === 204) {
+      res.status(204).send();
+      return;
+    }
+
+    res.status(result.status).json({ message: result.message });
+  } catch (error) {
+    if (
+      error instanceof Prisma.PrismaClientKnownRequestError &&
+      error.code === "P2003"
+    ) {
+      res.status(409).json({
+        message:
+          "This property cannot be deleted while it has applications or leases.",
+      });
+      return;
+    }
+
+    res.status(500).json({
+      message: `Error deleting property: ${
+        error instanceof Error ? error.message : "Unknown error"
+      }`,
+    });
+  };
+};
